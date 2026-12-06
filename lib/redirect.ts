@@ -14,7 +14,7 @@ export const sanitize = (value?: string | null): string | null => {
   if (!path.startsWith('/') || path.startsWith('//') || path.includes('\\')) return null
   if (/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(path)) return null
 
-  const { pathname } = new URL(path, 'http://trash.local')
+  const { pathname } = new URL(path, 'http://unibyte.local')
   if (isAuthPath(pathname)) return null
 
   return path

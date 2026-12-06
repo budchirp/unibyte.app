@@ -14,7 +14,7 @@ const TermsOfServicePage: React.FC = async (): Promise<React.ReactNode> => {
 
 export const metadata: Metadata = createMetadata(
   'Terms of Service',
-  'The terms that govern your use of Trash and its connected services.'
+  'The terms that govern your use of UniByte and its connected services.'
 )
 
 export default TermsOfServicePage

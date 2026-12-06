@@ -10,7 +10,7 @@ export const Logo: React.FC<HeadingProps> = (props: HeadingProps): React.ReactNo
   return (
     <Link href={LINKS.home}>
       <Heading {...props} size='h2'>
-        Trash
+        UniByte
       </Heading>
     </Link>
   )

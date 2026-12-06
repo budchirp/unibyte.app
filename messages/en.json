@@ -74,12 +74,12 @@
   "legal": {
     "terms": {
       "title": "Terms of Service",
-      "description": "The terms that govern your use of Trash and its connected services.",
+      "description": "The terms that govern your use of UniByte and its connected services.",
       "last_updated": "Last updated: August 13, 2026",
       "sections": [
         {
           "title": "1. Acceptance of terms",
-          "body": "By creating an account or using Trash, you agree to these Terms of Service and our Privacy Policy. If you do not agree with any part of these terms, do not use the service."
+          "body": "By creating an account or using UniByte, you agree to these Terms of Service and our Privacy Policy. If you do not agree with any part of these terms, do not use the service."
         },
         {
           "title": "2. Your account",
@@ -109,7 +109,7 @@
     },
     "privacy": {
       "title": "Privacy Policy",
-      "description": "How Trash collects, uses, and protects your personal information.",
+      "description": "How UniByte collects, uses, and protects your personal information.",
       "last_updated": "Last updated: August 13, 2026",
       "sections": [
         {
@@ -142,7 +142,7 @@
         },
         {
           "title": "8. Contact",
-          "body": "If you have questions about this policy or how your data is handled, contact us at support@trash.app."
+          "body": "If you have questions about this policy or how your data is handled, contact us at support@unibyte.dev."
         }
       ]
     }
@@ -270,7 +270,7 @@
       }
     },
     "preview": {
-      "badge": "Authorize Trash Notes",
+      "badge": "Authorize UniByte Notes",
       "title": "Know what you're sharing",
       "description": "See what an app can access before you connect it.",
       "allowed": "Allowed",

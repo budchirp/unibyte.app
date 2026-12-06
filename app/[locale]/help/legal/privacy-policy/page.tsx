@@ -14,7 +14,7 @@ const PrivacyPolicyPage: React.FC = async (): Promise<React.ReactNode> => {
 
 export const metadata: Metadata = createMetadata(
   'Privacy Policy',
-  'How Trash collects, uses, and protects your personal information.'
+  'How UniByte collects, uses, and protects your personal information.'
 )
 
 export default PrivacyPolicyPage
