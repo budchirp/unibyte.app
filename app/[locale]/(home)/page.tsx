@@ -27,15 +27,12 @@ type Translate = Awaited<ReturnType<typeof getTranslations>>
 
 const Part: React.FC<{
   children: React.ReactNode
-  eyebrow?: string
   title?: string
   description?: string
-}> = ({ children, eyebrow, title, description }) => (
+}> = ({ children, title, description }) => (
   <Column className='gap-8'>
-    {(eyebrow || title || description) && (
+    {(title || description) && (
       <Column className='max-w-2xl gap-4'>
-        {eyebrow && <Tag>{eyebrow}</Tag>}
-
         <Column className='gap-2'>
           {title && (
             <Heading size='h1' className='tracking-tight sm:text-4xl md:text-5xl'>
@@ -57,7 +54,7 @@ const PermissionRow: React.FC<{
   description: string
   status: string
 }> = ({ label, description, status }) => (
-  <Row className='items-center justify-between gap-4 border-outline border-b py-2 last:border-0'>
+  <Row className='items-center justify-between gap-4 border-outline py-2 px-4 even:bg-surface-secondary'>
     <Column>
       <Heading size='h5' className='text-content-secondary'>
         {label}
@@ -84,44 +81,34 @@ const PermissionPreview: React.FC<{ t: Translate }> = ({ t }) => (
 
     <Divider />
 
-    <BoxContent>
-      <PermissionRow
-        label={t('permissions.user:read')}
-        description={t('home.preview.permissions.account')}
-        status={t('home.preview.allowed')}
-      />
+    <PermissionRow
+      label={t('permissions.user:read')}
+      description={t('home.preview.permissions.account')}
+      status={t('home.preview.allowed')}
+    />
 
-      <PermissionRow
-        label={t('permissions.profile:update')}
-        description={t('home.preview.permissions.profile')}
-        status={t('home.preview.review')}
-      />
+    <PermissionRow
+      label={t('permissions.profile:update')}
+      description={t('home.preview.permissions.profile')}
+      status={t('home.preview.review')}
+    />
 
-      <PermissionRow
-        label={t('permissions.session:read')}
-        description={t('home.preview.permissions.sessions')}
-        status={t('home.preview.allowed')}
-      />
-    </BoxContent>
+    <PermissionRow
+      label={t('permissions.session:read')}
+      description={t('home.preview.permissions.sessions')}
+      status={t('home.preview.allowed')}
+    />
 
     <Divider />
 
-    <BoxContent padding='md'>
-      <Box color='secondary' className='rounded-2xl'>
-        <BoxContent>
-          <Row className='gap-3'>
-            <IconBox className='text-content-tertiary' color='secondary' size='lg'>
-              <ShieldCheck />
-            </IconBox>
+    <BoxContent className='py-4'>
+      <Row className='gap-3'>
+        <IconBox className='text-content-tertiary' color='secondary' size='lg'>
+          <ShieldCheck />
+        </IconBox>
 
-            <Column className='min-w-0'>
-              <Text>{t('home.preview.connection')}</Text>
-
-              <Text className='text-sm text-content-tertiary'>{t('home.preview.description')}</Text>
-            </Column>
-          </Row>
-        </BoxContent>
-      </Box>
+        <Text>{t('home.preview.connection')}</Text>
+      </Row>
     </BoxContent>
   </Box>
 )
@@ -131,12 +118,10 @@ const Hero: React.FC<{ t: Translate }> = ({ t }) => (
     <Container>
       <div className='grid min-h-[72vh] items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]'>
         <Column className='gap-8'>
-          <Column className='gap-5'>
-            <Tag>{t('home.eyebrow')}</Tag>
-
+          <Column className='gap-6'>
             <Heading
               size='h1'
-              className='text-5xl leading-[0.9] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl'
+              className='text-4xl tracking-tight sm:text-5xl md:text-6xl lg:text-7xl'
             >
               {t('home.title')}
             </Heading>
@@ -176,11 +161,7 @@ const Features: React.FC<{ t: Translate }> = ({ t }) => {
   return (
     <Section className='py-16'>
       <Container>
-        <Part
-          eyebrow={t('home.features_eyebrow')}
-          title={t('home.features_title')}
-          description={t('home.features_description')}
-        >
+        <Part title={t('home.features_title')} description={t('home.features_description')}>
           <Grid className='gap-4 md:grid-cols-3'>
             {features.map(([Icon, title, description]) => (
               <Box key={title} color='primary'>
@@ -226,11 +207,7 @@ const DataSection: React.FC<{ t: Translate }> = ({ t }) => {
   return (
     <Section className='py-16 bg-surface-secondary'>
       <Container>
-        <Part
-          eyebrow={t('home.data_eyebrow')}
-          title={t('home.data_title')}
-          description={t('home.data_description')}
-        >
+        <Part title={t('home.data_title')} description={t('home.data_description')}>
           <Row className='flex-col md:flex-row gap-8 justify-between'>
             {groups.map(([Icon, title, items]) => (
               <Column key={title} className='gap-4'>
