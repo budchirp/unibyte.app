@@ -76,7 +76,7 @@ export const ConnectionsSection = ({
         {error && <Alert color='danger' description={error} />}
 
         {connections.map((connection) => (
-          <Box key={connection.token.id} color='primary'>
+          <Box key={connection.token.id} color='secondary'>
             <BoxContent>
               <ApplicationSummary application={connection.application}>
                 <Button onClick={() => setSelected(connection)}>{t('security.revoke')}</Button>
@@ -107,7 +107,7 @@ export const ConnectionsSection = ({
         ))}
 
         {connections.length === 0 && !error && (
-          <Box color='primary'>
+          <Box color='secondary'>
             <BoxContent>
               <Text>{t('connection.no_connections')}</Text>
             </BoxContent>

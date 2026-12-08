@@ -66,10 +66,10 @@ export const OnboardingLeftPanel: React.FC<OnboardingLeftPanelProps> = ({
             <Column className='hidden gap-2 lg:flex'>
               {steps.map((step, index) => (
                 <Box
-                  color='primary'
+                  color='secondary'
                   className={cn(
                     'transition-none flex flex-row gap-2',
-                    active === index && 'border-outline-hover bg-surface-secondary'
+                    active === index && 'border-outline-hover bg-surface-tertiary'
                   )}
                   key={step.id}
                 >

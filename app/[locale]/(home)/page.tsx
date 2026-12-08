@@ -53,7 +53,7 @@ const PermissionRow: React.FC<{
   description: string
   status: string
 }> = ({ label, description, status }) => (
-  <Row className='items-center justify-between gap-4 border-outline py-2 px-4 even:bg-surface-secondary'>
+  <Row className='items-center justify-between gap-4 border-outline py-2 px-4 even:bg-surface-tertiary'>
     <Column>
       <Heading size='h5' className='text-content-secondary'>
         {label}
@@ -66,7 +66,7 @@ const PermissionRow: React.FC<{
 )
 
 const PermissionPreview: React.FC<{ t: Translate }> = ({ t }) => (
-  <Box color='primary'>
+  <Box color='secondary'>
     <BoxContent padding='md'>
       <Row className='items-center justify-between gap-4'>
         <Column>
@@ -102,7 +102,7 @@ const PermissionPreview: React.FC<{ t: Translate }> = ({ t }) => (
 
     <BoxContent className='py-4'>
       <Row className='gap-3'>
-        <IconBox className='text-content-tertiary' color='secondary' size='lg'>
+        <IconBox className='bg-surface-tertiary text-content-tertiary' color='secondary' size='lg'>
           <ShieldCheck />
         </IconBox>
 
@@ -142,7 +142,7 @@ const Page: React.FC = async () => {
 
   return (
     <>
-      <div className='absolute z-0 inset-0 overflow-hidden'>
+      <div className='pointer-events-none absolute inset-0 z-0 overflow-hidden'>
         <Container className='absolute inset-0'>
           <div className='absolute top-[10%] left-[5%] size-128 opacity-25 bg-accent-500 rounded-full blur-[128px]' />
           <div className='absolute top-[30%] right-[5%] size-96 opacity-25 bg-accent-600 rounded-full blur-[128px]' />
@@ -152,7 +152,7 @@ const Page: React.FC = async () => {
         </Container>
       </div>
 
-      <Column>
+      <Column className='relative z-10'>
         <Section className='min-h-screen_'>
           <Container>
             <div className='grid min-h-[72vh] items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]'>
@@ -194,15 +194,19 @@ const Page: React.FC = async () => {
 
         <Divider />
 
-        <Section className='py-8 bg-surface-secondary'>
+        <Section className='py-8'>
           <Container>
             <Part title={t('home.features_title')} description={t('home.features_description')}>
               <Grid className='gap-4 md:grid-cols-3'>
                 {features.map(([Icon, title, description]) => (
-                  <Box key={title} color='primary'>
+                  <Box key={title} color='secondary'>
                     <BoxContent padding='lg'>
                       <Column className='gap-4'>
-                        <IconBox className='text-content-tertiary' color='secondary' size='lg'>
+                        <IconBox
+                          className='bg-surface-tertiary text-content-tertiary'
+                          color='secondary'
+                          size='lg'
+                        >
                           <Icon />
                         </IconBox>
 
@@ -254,10 +258,10 @@ const Page: React.FC = async () => {
 
         <Divider />
 
-        <Section className='py-8 bg-surface-secondary'>
+        <Section className='py-8'>
           <Container>
             <Part>
-              <Box color='primary' className='rounded-4xl'>
+              <Box color='secondary' className='rounded-4xl'>
                 <BoxContent className='px-8 py-8'>
                   <Column className='gap-4'>
                     <Column>

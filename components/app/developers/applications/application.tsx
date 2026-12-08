@@ -59,7 +59,7 @@ export const ApplicationList = ({
 }) => {
   if (applications.length === 0) {
     return (
-      <Box color='primary'>
+      <Box color='secondary'>
         <BoxContent className='py-12'>
           <Column className='items-center gap-4 text-center'>
             <Boxes className='size-10 text-content-tertiary' />
@@ -74,7 +74,7 @@ export const ApplicationList = ({
     <Grid className='grid-cols-1 gap-4 xl:grid-cols-2'>
       {applications.map((application) => (
         <Link href={LINKS.developers.application(application.id)} key={application.id}>
-          <Box color='primary' clickable className='h-full'>
+          <Box color='secondary' clickable className='h-full'>
             <BoxContent>
               <ApplicationSummary application={application} />
             </BoxContent>

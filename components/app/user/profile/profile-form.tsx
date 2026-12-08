@@ -88,6 +88,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({
           <Field name='name' error={errors.name?.message}>
             <Label>{t('name')}:</Label>
             <Input
+              color='secondary'
               placeholder={t_common('enter_field', { field: t('name') })}
               {...register('name')}
             />

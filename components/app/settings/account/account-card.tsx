@@ -25,7 +25,7 @@ export const AccountCard: React.FC<AccountCardProps> = ({
   const name = user.profile?.name?.trim() || user.username
 
   return (
-    <Box color='primary'>
+    <Box color='secondary'>
       <BoxContent className='flex-row justify-between gap-4'>
         <Row className='gap-3'>
           <ProfileAvatar name={name} src={user.profile?.picture?.url} />

@@ -227,7 +227,7 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
               </Row>
             ) : (
               <DragAndDropFileField
-                color='primary'
+                color='secondary'
                 accept={IMAGE_TYPES.join(',')}
                 aria-label={t('new.icon')}
                 description={null}
@@ -250,6 +250,7 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
           <Label>{t('new.name')}:</Label>
 
           <Input
+            color='secondary'
             maxLength={100}
             placeholder={common('enter_field', { field: t('new.name') })}
             disabled={isPending}
@@ -267,7 +268,7 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
             placeholder={common('enter_field', { field: t('new.description_field') })}
             className={cn(
               'w-full min-h-24 resize-y rounded-3xl border border-outline',
-              'bg-surface-primary px-4 py-2.5 text-content-primary',
+              'bg-surface-secondary px-4 py-2.5 text-content-primary',
               'transition duration-300 placeholder:text-content-tertiary',
               'hover:border-outline-hover focus:border-outline-hover focus:outline-none',
               'disabled:cursor-not-allowed disabled:opacity-50'

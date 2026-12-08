@@ -23,6 +23,7 @@ export const CredentialsFields = ({ fields, disabled }: CredentialsFieldsProps) 
         <Field key={name} name={name} error={error}>
           <Label>{t(name)}:</Label>
           <Input
+            color='secondary'
             placeholder={common('enter_field', { field: t(name) })}
             type={name === 'username' ? 'text' : name}
             disabled={disabled}

@@ -89,10 +89,14 @@ export const SessionsSection = ({ token, initialSessions, initialError }: Sessio
           const isCurrent = session.token.id === tokenId
 
           return (
-            <Box key={session.token.id} color='primary'>
+            <Box key={session.token.id} color='secondary'>
               <BoxContent>
                 <Row className='w-full flex-wrap items-center gap-3'>
-                  <IconBox color='secondary' size='lg' className='shrink-0 text-content-tertiary'>
+                  <IconBox
+                    color='secondary'
+                    size='lg'
+                    className='shrink-0 bg-surface-tertiary text-content-tertiary'
+                  >
                     <DeviceIcon />
                   </IconBox>
 
