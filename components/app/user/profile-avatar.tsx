@@ -26,15 +26,11 @@ export const ProfileAvatar = ({ name, src, className = 'size-12' }: ProfileAvata
       {src ? (
         <img src={src} alt={name ?? ''} className='size-full rounded-full object-cover' />
       ) : initials ? (
-        <span
-          role='img'
-          aria-label={name ?? ''}
-          className='font-bold uppercase select-none text-content-primary tracking-wider text-sm md:text-base'
-        >
+        <span className='font-bold uppercase select-none text-content-primary tracking-wider text-sm md:text-base'>
           {initials}
         </span>
       ) : (
-        <UserIcon aria-label={name ?? ''} className='size-1/2 text-content-tertiary' />
+        <UserIcon className='size-1/2 text-content-tertiary' />
       )}
     </div>
   )

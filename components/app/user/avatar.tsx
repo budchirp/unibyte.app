@@ -91,8 +91,6 @@ export const Avatar: React.FC<AvatarProps> = ({
             type='button'
             shape='circle'
             className='size-9 p-0'
-            title={t('upload_picture')}
-            aria-label={t('upload_picture')}
             disabled={isDeleting}
             onClick={handleUpload}
           >
@@ -103,8 +101,6 @@ export const Avatar: React.FC<AvatarProps> = ({
             color='secondary'
             shape='circle'
             className='size-9 p-0'
-            title={t('remove_picture')}
-            aria-label={t('remove_picture')}
             disabled={isDeleting || (!picture && !isLoading)}
             onClick={() => setConfirmRemove(true)}
           >
@@ -114,14 +110,7 @@ export const Avatar: React.FC<AvatarProps> = ({
       )}
 
       {canRetry && (
-        <Button
-          type='button'
-          shape='circle'
-          aria-label={t('retry_upload')}
-          title={t('retry_upload')}
-          onClick={() => void retry()}
-          disabled={isLoading}
-        >
+        <Button type='button' shape='circle' onClick={() => void retry()} disabled={isLoading}>
           <RotateCcw className='size-4' />
         </Button>
       )}

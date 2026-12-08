@@ -18,7 +18,6 @@ export const GoBack: React.FC<GoBackProps> = ({
 
   return (
     <Button
-      aria-label='Click to go to the previous page'
       onClick={(): void => {
         if (!removeSearchParams) {
           router.push(pathname)

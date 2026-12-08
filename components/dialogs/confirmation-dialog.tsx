@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Button, Dialog, DialogActions, DialogContent, Heading, Text, toast } from '@trash-kit/ui'
 
@@ -22,7 +22,6 @@ export const ConfirmationDialog = ({
   onConfirm
 }: ConfirmationDialogProps) => {
   const t = useTranslations('common')
-  const id = useId()
   const busy = useRef(false)
   const [pending, setPending] = useState(false)
 
@@ -47,14 +46,10 @@ export const ConfirmationDialog = ({
         if (!busy.current) onClose()
       }}
       role='alertdialog'
-      aria-labelledby={`${id}-title`}
-      aria-describedby={`${id}-description`}
     >
       <DialogContent>
-        <Heading id={`${id}-title`} size='h3'>
-          {title}
-        </Heading>
-        <Text id={`${id}-description`}>{description}</Text>
+        <Heading size='h3'>{title}</Heading>
+        <Text>{description}</Text>
       </DialogContent>
       <DialogActions>
         <Button type='button' color='secondary' disabled={pending} onClick={onClose} autoFocus>

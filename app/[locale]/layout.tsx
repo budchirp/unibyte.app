@@ -48,9 +48,7 @@ const Layout: React.FC<LayoutProps> = async ({
             <UserContextProvider initialUser={session?.user ?? null}>
               <Header />
 
-              <main id='main' className='min-h-screen'>
-                {children}
-              </main>
+              <main className='min-h-screen'>{children}</main>
 
               <Footer />
             </UserContextProvider>

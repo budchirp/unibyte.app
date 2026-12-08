@@ -179,7 +179,7 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
     <form onSubmit={handleSubmit(onSubmit)}>
       <Column className='gap-4'>
         <Field name='icon' error={iconError ?? undefined}>
-          <Label htmlFor='icon'>{t('new.icon')}:</Label>
+          <Label>{t('new.icon')}:</Label>
 
           <Column className='gap-6'>
             {savedApplication?.icon && (
@@ -191,8 +191,6 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
                   shape='circle'
                   className='size-8 p-0'
                   color='secondary'
-                  aria-label={t('delete_icon')}
-                  title={t('delete_icon')}
                   disabled={isPending}
                   loading={isRemovingIcon}
                   onClick={() => setConfirmRemoveIcon(true)}
@@ -217,8 +215,6 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
                   shape='circle'
                   className='size-8 p-0'
                   color='secondary'
-                  aria-label={common('cancel')}
-                  title={common('cancel')}
                   disabled={isPending}
                   onClick={clearSelection}
                 >
@@ -229,7 +225,6 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
               <DragAndDropFileField
                 color='secondary'
                 accept={IMAGE_TYPES.join(',')}
-                aria-label={t('new.icon')}
                 description={null}
                 className='block w-full'
                 contentClassName={cn(
@@ -259,10 +254,9 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
         </Field>
 
         <Field name='description' error={errors.description?.message}>
-          <Label htmlFor='description'>{t('new.description_field')}:</Label>
+          <Label>{t('new.description_field')}:</Label>
 
           <textarea
-            id='description'
             rows={3}
             maxLength={500}
             placeholder={common('enter_field', { field: t('new.description_field') })}

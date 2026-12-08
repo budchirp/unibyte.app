@@ -23,10 +23,7 @@ export const ApplicationImage = ({
     {application.icon ? (
       <img src={application.icon.url} alt={application.name} className='size-full object-cover' />
     ) : (
-      <Boxes
-        aria-hidden='true'
-        className={cn('text-content-tertiary', large ? 'size-7' : 'size-6')}
-      />
+      <Boxes className={cn('text-content-tertiary', large ? 'size-7' : 'size-6')} />
     )}
   </div>
 )
