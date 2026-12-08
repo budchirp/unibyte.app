@@ -118,11 +118,9 @@ export const SignUpClientPage: React.FC<SignUpClientPageProps> = ({
               />
             </Field>
 
-            <Row className='w-full justify-end'>
-              <Button disabled={isSubmitting} type='submit' loading={isSubmitting}>
-                {isSubmitting ? t_common('loading') : t('sign_up.title')}
-              </Button>
-            </Row>
+            <Button className='w-full' disabled={isSubmitting} type='submit' loading={isSubmitting}>
+              {isSubmitting ? t_common('loading') : t('sign_up.title')}
+            </Button>
           </Column>
         </Section>
       </form>

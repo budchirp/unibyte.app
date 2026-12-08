@@ -4,7 +4,7 @@ import type React from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { Box, BoxContent, Button, Column, Heading, Row } from '@trash-kit/ui'
+import { Box, BoxContent, Button, Text, Column, Heading, Row } from '@trash-kit/ui'
 import { ProfileAvatar } from '@/components/app/user/profile-avatar'
 
 import type { User } from '@/types/api/user'
@@ -34,6 +34,8 @@ export const AccountCard: React.FC<AccountCardProps> = ({
             <Heading className='truncate' size='h3'>
               {name}
             </Heading>
+
+            <Text className='truncate text-content-tertiary'>{user.email}</Text>
           </Column>
         </Row>
 

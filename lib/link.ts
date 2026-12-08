@@ -51,7 +51,7 @@ export const getUserMenuLinks = (t: Translate, user: User): NavLink[] => [
   }
 ]
 
-export const getDesktopNavLinks = (t: Translate, user: User | null, isHome: boolean): NavLink[] => {
+export const getDesktopNavLinks = (t: Translate, user: User | null): NavLink[] => {
   if (user) {
     return [
       {
@@ -65,8 +65,6 @@ export const getDesktopNavLinks = (t: Translate, user: User | null, isHome: bool
     ]
   }
 
-  if (isHome) return []
-
   return [
     {
       label: t('common.home'),
@@ -75,8 +73,8 @@ export const getDesktopNavLinks = (t: Translate, user: User | null, isHome: bool
   ]
 }
 
-export const getDrawerNavLinks = (t: Translate, user: User | null, isHome: boolean): NavLink[] => {
-  if (!user) return getDesktopNavLinks(t, null, isHome)
+export const getDrawerNavLinks = (t: Translate, user: User | null): NavLink[] => {
+  if (!user) return getDesktopNavLinks(t, null)
 
   return [
     {

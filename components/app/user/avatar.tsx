@@ -56,7 +56,7 @@ export const Avatar: React.FC<AvatarProps> = ({
   }
 
   return (
-    <Center className={cn('gap-1', showUsername && 'w-full')}>
+    <Center className={cn('gap-2', showUsername && 'w-full')}>
       {token && (
         <input
           ref={ref}

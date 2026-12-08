@@ -19,7 +19,6 @@ import {
   Row,
   Text,
   Divider,
-  Tag,
   Grid
 } from '@trash-kit/ui'
 
@@ -113,80 +112,17 @@ const PermissionPreview: React.FC<{ t: Translate }> = ({ t }) => (
   </Box>
 )
 
-const Hero: React.FC<{ t: Translate }> = ({ t }) => (
-  <Section className='min-h-screen_'>
-    <Container>
-      <div className='grid min-h-[72vh] items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]'>
-        <Column className='gap-8'>
-          <Column className='gap-6'>
-            <Heading
-              size='h1'
-              className='text-4xl tracking-tight sm:text-5xl md:text-6xl lg:text-7xl'
-            >
-              {t('home.title')}
-            </Heading>
+const Page: React.FC = async () => {
+  await requireAnonymous()
 
-            <Heading size='h4' className='text-lg text-content-tertiary sm:text-xl md:text-2xl'>
-              {t('home.description')}
-            </Heading>
-          </Column>
+  const t = await getTranslations()
 
-          <Row className='flex-col items-start md:items-center gap-3 sm:flex-row'>
-            <Link href={LINKS.auth.signUp}>
-              <Button className='gap-2'>
-                {t('home.primary_cta')}
-                <ArrowRight className='size-4' />
-              </Button>
-            </Link>
-
-            <Link href={LINKS.auth.signIn}>
-              <Button>{t('home.secondary_cta')}</Button>
-            </Link>
-          </Row>
-        </Column>
-
-        <PermissionPreview t={t} />
-      </div>
-    </Container>
-  </Section>
-)
-
-const Features: React.FC<{ t: Translate }> = ({ t }) => {
   const features = [
     [UserRound, t('home.features.profile.title'), t('home.features.profile.description')],
     [ShieldCheck, t('home.features.permissions.title'), t('home.features.permissions.description')],
     [KeyRound, t('home.features.sessions.title'), t('home.features.sessions.description')]
   ] as const
 
-  return (
-    <Section className='py-16'>
-      <Container>
-        <Part title={t('home.features_title')} description={t('home.features_description')}>
-          <Grid className='gap-4 md:grid-cols-3'>
-            {features.map(([Icon, title, description]) => (
-              <Box key={title} color='primary'>
-                <BoxContent padding='md'>
-                  <Column className='gap-4'>
-                    <IconBox className='text-content-tertiary' color='secondary' size='lg'>
-                      <Icon />
-                    </IconBox>
-
-                    <Column>
-                      <Heading size='h3'>{title}</Heading>
-                      <Text className='text-content-tertiary'>{description}</Text>
-                    </Column>
-                  </Column>
-                </BoxContent>
-              </Box>
-            ))}
-          </Grid>
-        </Part>
-      </Container>
-    </Section>
-  )
-}
-
-const DataSection: React.FC<{ t: Translate }> = ({ t }) => {
   const groups = [
     [
       Database,
@@ -205,93 +141,151 @@ const DataSection: React.FC<{ t: Translate }> = ({ t }) => {
   ] as const
 
   return (
-    <Section className='py-16 bg-surface-secondary'>
-      <Container>
-        <Part title={t('home.data_title')} description={t('home.data_description')}>
-          <Row className='flex-col md:flex-row gap-8 justify-between'>
-            {groups.map(([Icon, title, items]) => (
-              <Column key={title} className='gap-4'>
-                <Row className='items-start gap-3'>
-                  <IconBox className='text-content-tertiary' color='secondary' size='lg'>
-                    <Icon />
-                  </IconBox>
+    <>
+      <div className='absolute z-0 inset-0 overflow-hidden'>
+        <Container className='absolute inset-0'>
+          <div className='absolute top-[10%] left-[5%] size-128 opacity-25 bg-accent-500 rounded-full blur-[128px]' />
+          <div className='absolute top-[30%] right-[5%] size-96 opacity-25 bg-accent-600 rounded-full blur-[128px]' />
+          <div className='absolute top-[45%] left-[15%] size-96 opacity-25 bg-accent-800 rounded-full blur-[128px]' />
+          <div className='absolute top-[60%] right-[10%] size-96 opacity-25 bg-accent-700 rounded-full blur-[128px]' />
+          <div className='absolute top-[85%] left-[10%] size-96 opacity-25 bg-accent-700 rounded-full blur-[128px]' />
+        </Container>
+      </div>
 
-                  <Column className='gap-2'>
-                    <Heading size='h3'>{title}</Heading>
+      <Column>
+        <Section className='min-h-screen_'>
+          <Container>
+            <div className='grid min-h-[72vh] items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]'>
+              <Column className='gap-8'>
+                <Column className='gap-6'>
+                  <Heading
+                    size='h1'
+                    className='text-4xl tracking-tight sm:text-5xl md:text-6xl lg:text-7xl'
+                  >
+                    {t('home.title')}
+                  </Heading>
 
-                    <Column className='gap-2'>
-                      {items.map((item) => (
-                        <Row key={item} className='items-center gap-2'>
-                          <CheckCircle2 className='size-4 shrink-0 text-content-tertiary' />
-                          <Text className='text-content-tertiary'>{item}</Text>
-                        </Row>
-                      ))}
-                    </Column>
-                  </Column>
+                  <Heading
+                    size='h4'
+                    className='text-lg text-content-tertiary sm:text-xl md:text-2xl'
+                  >
+                    {t('home.description')}
+                  </Heading>
+                </Column>
+
+                <Row className='flex-col items-start md:items-center gap-3 sm:flex-row'>
+                  <Link href={LINKS.auth.signUp}>
+                    <Button className='gap-2'>
+                      {t('home.primary_cta')}
+                      <ArrowRight className='size-4' />
+                    </Button>
+                  </Link>
+
+                  <Link href={LINKS.auth.signIn}>
+                    <Button>{t('home.secondary_cta')}</Button>
+                  </Link>
                 </Row>
               </Column>
-            ))}
-          </Row>
-        </Part>
-      </Container>
-    </Section>
-  )
-}
 
-const Cta: React.FC<{ t: Translate }> = ({ t }) => (
-  <Section className='py-16'>
-    <Container>
-      <Part>
-        <Box color='primary' className='rounded-4xl'>
-          <BoxContent className='px-12 py-12'>
-            <Column className='gap-8'>
-              <Column className='gap-2'>
-                <Heading size='h1' className='tracking-tight'>
-                  {t('home.cta.title')}
-                </Heading>
+              <PermissionPreview t={t} />
+            </div>
+          </Container>
+        </Section>
 
-                <Heading size='h4' className='text-lg text-content-tertiary'>
-                  {t('home.cta.description')}
-                </Heading>
-              </Column>
+        <Divider />
 
-              <Link href={LINKS.auth.signUp}>
-                <Button>
-                  <Row className='gap-2'>
-                    {t('home.primary_cta')}
-                    <ArrowRight className='size-4' />
-                  </Row>
-                </Button>
-              </Link>
-            </Column>
-          </BoxContent>
-        </Box>
-      </Part>
-    </Container>
-  </Section>
-)
+        <Section className='py-8 bg-surface-secondary'>
+          <Container>
+            <Part title={t('home.features_title')} description={t('home.features_description')}>
+              <Grid className='gap-4 md:grid-cols-3'>
+                {features.map(([Icon, title, description]) => (
+                  <Box key={title} color='primary'>
+                    <BoxContent padding='lg'>
+                      <Column className='gap-4'>
+                        <IconBox className='text-content-tertiary' color='secondary' size='lg'>
+                          <Icon />
+                        </IconBox>
 
-const Page: React.FC = async () => {
-  await requireAnonymous()
+                        <Column>
+                          <Heading size='h3'>{title}</Heading>
+                          <Text className='text-content-tertiary'>{description}</Text>
+                        </Column>
+                      </Column>
+                    </BoxContent>
+                  </Box>
+                ))}
+              </Grid>
+            </Part>
+          </Container>
+        </Section>
 
-  const t = await getTranslations()
+        <Divider />
 
-  return (
-    <Column>
-      <Hero t={t} />
+        <Section className='py-8'>
+          <Container>
+            <Part title={t('home.data_title')} description={t('home.data_description')}>
+              <Row className='flex-col md:flex-row gap-8 justify-between'>
+                {groups.map(([Icon, title, items]) => (
+                  <Column key={title} className='gap-4'>
+                    <Row className='items-start gap-3'>
+                      <IconBox color='secondary' size='lg'>
+                        <Icon />
+                      </IconBox>
 
-      <Divider />
+                      <Column className='gap-2'>
+                        <Heading size='h3'>{title}</Heading>
 
-      <Features t={t} />
+                        <Column className='gap-2'>
+                          {items.map((item) => (
+                            <Row key={item} className='items-center gap-2 text-content-tertiary'>
+                              <span>-</span>
+                              <Text>{item}</Text>
+                            </Row>
+                          ))}
+                        </Column>
+                      </Column>
+                    </Row>
+                  </Column>
+                ))}
+              </Row>
+            </Part>
+          </Container>
+        </Section>
 
-      <Divider />
+        <Divider />
 
-      <DataSection t={t} />
+        <Section className='py-8 bg-surface-secondary'>
+          <Container>
+            <Part>
+              <Box color='primary' className='rounded-4xl'>
+                <BoxContent className='px-8 py-8'>
+                  <Column className='gap-4'>
+                    <Column>
+                      <Heading size='h1' className='tracking-tight'>
+                        {t('home.cta.title')}
+                      </Heading>
 
-      <Divider />
+                      <Heading size='h4' className='text-lg text-content-tertiary'>
+                        {t('home.cta.description')}
+                      </Heading>
+                    </Column>
 
-      <Cta t={t} />
-    </Column>
+                    <Link href={LINKS.auth.signUp}>
+                      <Button>
+                        <Row className='gap-2'>
+                          {t('home.primary_cta')}
+                          <ArrowRight className='size-4' />
+                        </Row>
+                      </Button>
+                    </Link>
+                  </Column>
+                </BoxContent>
+              </Box>
+            </Part>
+          </Container>
+        </Section>
+      </Column>
+    </>
   )
 }
 

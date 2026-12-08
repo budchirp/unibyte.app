@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { cn } from '@trash-kit/ui'
+import { Box, cn } from '@trash-kit/ui'
 
 export type DetailRow = {
   label: string
@@ -13,26 +13,21 @@ type DetailsTableProps = {
 }
 
 export const DetailsTable = ({ rows, variant = 'background' }: DetailsTableProps) => (
-  <dl
-    className={cn(
-      'w-full',
-      variant === 'plain'
-        ? 'flex flex-col gap-2'
-        : 'overflow-hidden rounded-2xl border border-outline bg-surface-primary'
-    )}
-  >
-    {rows.map(({ label, value }) => (
-      <div
-        key={label}
-        className={cn(
-          'grid grid-cols-1 gap-1 sm:grid-cols-[1fr_2fr] sm:gap-4',
-          variant === 'background' && 'px-4 py-3 even:bg-surface-secondary'
-        )}
-      >
-        <dt className='font-medium text-content-secondary'>{label}</dt>
+  <Box className={variant === 'plain' ? 'bg-transparent border-none rounded-none' : ''}>
+    <dl className={cn('w-full', variant === 'plain' && 'flex flex-col gap-2')}>
+      {rows.map(({ label, value }) => (
+        <div
+          key={label}
+          className={cn(
+            'grid grid-cols-1 gap-2 sm:grid-cols-[1fr_4fr] sm:gap-4',
+            variant === 'background' && 'px-4 py-3 even:bg-surface-secondary'
+          )}
+        >
+          <dt className='font-semibold text-content-primary'>{label}</dt>
 
-        <dd className='min-w-0 break-words text-content-primary'>{value}</dd>
-      </div>
-    ))}
-  </dl>
+          <dd className='min-w-0 wrap-break-word text-content-primary'>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </Box>
 )

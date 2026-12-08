@@ -1,7 +1,7 @@
 'use client'
 
 import type React from 'react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { Menu as MenuIcon, X } from 'lucide-react'
 import { Menu, MenuButton, MenuItems, Transition } from '@headlessui/react'
@@ -15,23 +15,20 @@ import { usePathname } from '@/lib/i18n/navigation'
 import { Logo } from '@/components/logo'
 import { ProfileAvatar } from '@/components/app/user/profile-avatar'
 import { LogoutDialog } from '@/components/dialogs/logout-dialog'
-import { AccountBox, AuthButtons } from '@/components/ui/account-switcher'
+import { AccountDetails, AuthButtons } from '@/components/ui/account'
 
 import { Box, BoxContent, Button, cn, Column, Container, Divider, Row } from '@trash-kit/ui'
 
-import type { SavedAccount } from '@/types/app/account'
 import type { User } from '@/types/api/user'
 
 type UserMenuProps = {
   user: User
-  accounts: SavedAccount[]
   onLogout: () => void
 }
 
-const UserMenu: React.FC<UserMenuProps> = ({ user, accounts, onLogout }) => {
+const UserMenu: React.FC<UserMenuProps> = ({ user, onLogout }) => {
   const t = useTranslations()
   const pathname = usePathname()
-
   const name = user.profile?.name?.trim() || user.username
 
   return (
@@ -51,24 +48,24 @@ const UserMenu: React.FC<UserMenuProps> = ({ user, accounts, onLogout }) => {
         transition
         anchor='bottom end'
         className={cn(
-          'z-50 mt-4 min-w-60 w-fit origin-top-right',
+          'z-50 mt-3 w-64 origin-top-right',
           'transition duration-150 ease-out',
-          'data-closed:scale-95 data-closed:opacity-0'
+          'data-closed:translate-y-1 data-closed:scale-95 data-closed:opacity-0'
         )}
       >
-        <BoxContent>
-          <AccountBox user={user} accounts={accounts} menu />
+        <BoxContent className='py-3'>
+          <AccountDetails user={user} />
         </BoxContent>
 
-        <Divider className='w-full' />
+        <Divider />
 
-        <BoxContent>
+        <BoxContent className='py-3'>
           <SelectableLinks box color='secondary' links={getUserMenuLinks(t, user)} />
         </BoxContent>
 
-        <Divider className='w-full' />
+        <Divider />
 
-        <BoxContent>
+        <BoxContent className='py-3'>
           <Button color='secondary' className='w-full justify-center' onClick={onLogout}>
             {t('auth.logout')}
           </Button>
@@ -80,50 +77,49 @@ const UserMenu: React.FC<UserMenuProps> = ({ user, accounts, onLogout }) => {
 
 type MobileDrawerProps = {
   user: User | null
-  accounts: SavedAccount[]
   links: NavLink[]
   open: boolean
   onLogout: () => void
 }
 
-const MobileDrawer: React.FC<MobileDrawerProps> = ({ user, accounts, links, open, onLogout }) => {
+const MobileDrawer: React.FC<MobileDrawerProps> = ({ user, links, open, onLogout }) => {
   const t = useTranslations('auth')
 
   return (
-    <Transition show={open}>
-      <div
-        id='mobile-navigation'
-        className={cn(
-          'fixed inset-x-0 top-16 bottom-0 z-20 overflow-y-auto',
-          'border-b border-outline bg-surface-primary',
-          'transition-[transform,opacity] duration-200 ease-out',
-          'data-closed:-translate-y-2 data-closed:opacity-0'
-        )}
-      >
-        <Column>
+    <Transition
+      show={open}
+      enter='transition duration-200 ease-out'
+      enterFrom='-translate-y-2 opacity-0'
+      enterTo='translate-y-0 opacity-100'
+      leave='transition duration-150 ease-in'
+      leaveFrom='translate-y-0 opacity-100'
+      leaveTo='-translate-y-2 opacity-0'
+    >
+      <div className='fixed inset-x-0 top-16 bottom-0 z-20 overflow-y-auto border-b border-outline bg-surface-primary/75 backdrop-blur-xl'>
+        <Column className='gap-4 py-4'>
           {links.length > 0 && (
             <>
-              <BoxContent>
+              <Container>
                 <SelectableLinks links={links} box color='secondary' />
-              </BoxContent>
+              </Container>
 
-              <Divider className='w-full' />
+              <Divider />
             </>
           )}
 
           {user ? (
             <>
-              <BoxContent>
-                <AccountBox user={user} accounts={accounts} />
-              </BoxContent>
+              <Container>
+                <AccountDetails user={user} />
+              </Container>
 
-              <Divider className='w-full' />
+              <Divider />
 
-              <BoxContent>
+              <Container>
                 <Button color='secondary' className='w-full justify-center' onClick={onLogout}>
                   {t('logout')}
                 </Button>
-              </BoxContent>
+              </Container>
             </>
           ) : (
             <Container>
@@ -138,37 +134,24 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ user, accounts, links, open
 
 type DesktopNavigationProps = {
   user: User | null
-  accounts: SavedAccount[]
   links: NavLink[]
   onLogout: () => void
 }
 
-const DesktopNavigation: React.FC<DesktopNavigationProps> = ({
-  user,
-  accounts,
-  links,
-  onLogout
-}) => {
-  return (
-    <Row className='hidden items-center gap-4 md:flex'>
-      {links.length > 0 && (
-        <>
-          <SelectableLinks links={links} />
+const DesktopNavigation: React.FC<DesktopNavigationProps> = ({ user, links, onLogout }) => (
+  <Row className='hidden items-center gap-4 md:flex'>
+    {links.length > 0 && (
+      <>
+        <SelectableLinks links={links} />
+        <Divider className='h-8' thickness='thick' orientation='vertical' />
+      </>
+    )}
 
-          <Divider className='h-8' thickness='thick' orientation='vertical' />
-        </>
-      )}
+    {user ? <UserMenu user={user} onLogout={onLogout} /> : <AuthButtons />}
+  </Row>
+)
 
-      {user ? <UserMenu user={user} accounts={accounts} onLogout={onLogout} /> : <AuthButtons />}
-    </Row>
-  )
-}
-
-type HeaderProps = {
-  accounts: SavedAccount[]
-}
-
-export const Header: React.FC<HeaderProps> = ({ accounts }) => {
+export const Header: React.FC = () => {
   const t = useTranslations()
   const { user } = useUser()
   const pathname = usePathname()
@@ -176,77 +159,58 @@ export const Header: React.FC<HeaderProps> = ({ accounts }) => {
   const [open, setOpen] = useState(false)
   const [confirmLogout, setConfirmLogout] = useState(false)
 
-  const isHome = pathname === '/'
-
-  const desktopLinks = useMemo<NavLink[]>(
-    () => getDesktopNavLinks(t, user, isHome),
-    [t, user, isHome]
-  )
-
-  const drawerLinks = useMemo<NavLink[]>(
-    () => getDrawerNavLinks(t, user, isHome),
-    [t, user, isHome]
-  )
-
-  const showContent = user !== null || !isHome
-
   useEffect(() => {
     setOpen(false)
   }, [pathname])
+
+  const handleLogout = (): void => {
+    setOpen(false)
+    setConfirmLogout(true)
+  }
 
   return (
     <>
       <header
         className={cn(
-          'fixed top-0 z-30 h-16 w-full select-none',
+          'fixed inset-x-0 top-0 z-30 h-16',
           'border-b border-outline',
-          'bg-surface-primary/50 backdrop-blur-sm'
+          'bg-surface-primary/75 backdrop-blur-xl'
         )}
       >
         <Container className='h-full'>
-          <Row className='h-full items-center justify-between gap-2'>
+          <Row className='h-full items-center justify-between gap-3'>
             <Logo />
 
-            {showContent && (
-              <Row className='items-center gap-3'>
-                <DesktopNavigation
-                  user={user}
-                  accounts={accounts}
-                  links={desktopLinks}
-                  onLogout={() => setConfirmLogout(true)}
-                />
+            <Row className='items-center gap-3'>
+              <DesktopNavigation
+                user={user}
+                links={getDesktopNavLinks(t, user)}
+                onLogout={handleLogout}
+              />
 
-                <Button
-                  aria-label={open ? 'Close menu' : 'Open menu'}
-                  aria-expanded={open}
-                  aria-controls='mobile-navigation'
-                  shape='circle'
-                  color='primary'
-                  className='md:hidden'
-                  onClick={() => setOpen((value) => !value)}
-                >
-                  {open ? <X /> : <MenuIcon />}
-                </Button>
-              </Row>
-            )}
+              <Button
+                shape='circle'
+                color='primary'
+                className='md:hidden'
+                onClick={() => setOpen((value) => !value)}
+              >
+                {open ? <X /> : <MenuIcon />}
+              </Button>
+            </Row>
           </Row>
         </Container>
       </header>
 
-      {showContent && (
-        <MobileDrawer
-          open={open}
-          user={user}
-          accounts={accounts}
-          links={drawerLinks}
-          onLogout={() => setConfirmLogout(true)}
-        />
-      )}
+      <MobileDrawer
+        open={open}
+        user={user}
+        links={getDrawerNavLinks(t, user)}
+        onLogout={handleLogout}
+      />
 
       <div className='h-16' />
+
       <LogoutDialog open={confirmLogout} onClose={() => setConfirmLogout(false)} />
     </>
   )
 }
-
-Header.displayName = 'Header'

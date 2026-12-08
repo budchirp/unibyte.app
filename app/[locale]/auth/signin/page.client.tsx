@@ -94,11 +94,9 @@ export const SignInClientPage: React.FC<SignInClientPageProps> = ({
               />
             </Field>
 
-            <Row className='w-full justify-end'>
-              <Button disabled={isSubmitting} type='submit' loading={isSubmitting}>
-                {isSubmitting ? t_common('loading') : t('sign_in.title')}
-              </Button>
-            </Row>
+            <Button className='w-full' disabled={isSubmitting} type='submit' loading={isSubmitting}>
+              {isSubmitting ? t_common('loading') : t('sign_in.title')}
+            </Button>
           </Column>
         </Section>
       </form>

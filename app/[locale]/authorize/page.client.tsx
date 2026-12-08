@@ -73,8 +73,9 @@ export const AuthorizeClientPage: React.FC<AuthorizeClientPageProps> = ({
             <Column className='gap-4'>
               <AccountCard user={user} />
 
-              <Row className='w-full justify-end gap-2'>
+              <Column className='gap-2'>
                 <Button
+                  className='w-full'
                   color='secondary'
                   onClick={() =>
                     window.location.replace(withRedirect(LINKS.auth.signIn, currentPath()))
@@ -83,10 +84,10 @@ export const AuthorizeClientPage: React.FC<AuthorizeClientPageProps> = ({
                   {account('use_another_account')}
                 </Button>
 
-                <Button disabled={loading} loading={loading} onClick={authorize}>
+                <Button className='w-full' disabled={loading} loading={loading} onClick={authorize}>
                   {loading ? t_common('loading') : t('authorize')}
                 </Button>
-              </Row>
+              </Column>
             </Column>
           </Section>
         </Column>
