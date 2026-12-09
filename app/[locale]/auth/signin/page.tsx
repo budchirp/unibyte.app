@@ -2,13 +2,16 @@ import type React from 'react'
 
 import { SignInClientPage } from '@/app/[locale]/auth/signin/page.client'
 import { getCookies } from 'next-client-cookies/server'
+import { getTranslations } from 'next-intl/server'
 import { getSession, requireAnonymous } from '@/lib/auth'
+import { createMetadata } from '@/lib/metadata'
 import { sanitize } from '@/lib/redirect'
 import { list } from '@/lib/session'
 
 import { Section } from '@trash-kit/ui'
 
 import type { DynamicPageProps } from '@/types/app/page'
+import type { Metadata } from 'next'
 
 const SignInPage: React.FC<DynamicPageProps> = async ({
   searchParams
@@ -30,3 +33,9 @@ const SignInPage: React.FC<DynamicPageProps> = async ({
 }
 
 export default SignInPage
+
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations()
+
+  return createMetadata(t('auth.sign_in.title'), t('seo.sign_in'))
+}

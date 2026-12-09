@@ -5,7 +5,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { UserContextProvider } from '@/context/user'
 import { getSession } from '@/lib/auth'
 import { Google_Sans } from 'next/font/google'
-import { getMessages } from 'next-intl/server'
+import { getMessages, getTranslations } from 'next-intl/server'
 import { Header } from '@/components/ui/header'
 import { Footer } from '@/components/ui/footer'
 import { routing } from '@/lib/i18n/routing'
@@ -59,9 +59,30 @@ const Layout: React.FC<LayoutProps> = async ({
   )
 }
 
-export const metadata: Metadata = {
-  title: CONSTANTS.APP_NAME,
-  description: CONSTANTS.APP_NAME
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations('home')
+
+  return {
+    title: {
+      default: CONSTANTS.APP_NAME,
+      template: `%s | ${CONSTANTS.APP_NAME}`
+    },
+    description: t('description'),
+    applicationName: CONSTANTS.APP_NAME,
+
+    openGraph: {
+      type: 'website',
+      siteName: CONSTANTS.APP_NAME,
+      title: CONSTANTS.APP_NAME,
+      description: t('description')
+    },
+
+    twitter: {
+      card: 'summary',
+      title: CONSTANTS.APP_NAME,
+      description: t('description')
+    }
+  }
 }
 
 export const generateStaticParams = async (): Promise<{ locale: string }[]> => {

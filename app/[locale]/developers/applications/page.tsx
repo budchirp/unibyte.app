@@ -6,7 +6,10 @@ import { redirect } from '@/lib/i18n/navigation'
 import { LINKS } from '@/lib/link'
 import { withRedirect } from '@/lib/redirect'
 import { ApplicationService } from '@/service/application'
-import { getLocale } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { createPrivateMetadata } from '@/lib/metadata'
+
+import type { Metadata } from 'next'
 
 const Page: React.FC = async (): Promise<React.ReactNode> => {
   const { token, user } = await requireSession(LINKS.developers.applications)
@@ -33,3 +36,9 @@ const Page: React.FC = async (): Promise<React.ReactNode> => {
 }
 
 export default Page
+
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations()
+
+  return createPrivateMetadata(t('developers.applications.title'), t('seo.developers.applications'))
+}

@@ -1,9 +1,13 @@
 import jsonwebtoken from 'jsonwebtoken'
+import { getTranslations } from 'next-intl/server'
 
 import { SessionsClientPage } from './page.client'
 import { requireSession } from '@/lib/auth'
 import { LINKS } from '@/lib/link'
+import { createPrivateMetadata } from '@/lib/metadata'
 import { SessionService } from '@/service/session'
+
+import type { Metadata } from 'next'
 
 export default async function Page() {
   const { token } = await requireSession(LINKS.settings.sessions)
@@ -21,4 +25,10 @@ export default async function Page() {
       initialError={response.error ? response.message : null}
     />
   )
+}
+
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations()
+
+  return createPrivateMetadata(t('settings.session.title'), t('seo.settings.sessions'))
 }

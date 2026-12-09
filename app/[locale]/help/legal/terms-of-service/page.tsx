@@ -12,9 +12,10 @@ const TermsOfServicePage: React.FC = async (): Promise<React.ReactNode> => {
   return <LegalPage t={t} scope='legal.terms' />
 }
 
-export const metadata: Metadata = createMetadata(
-  'Terms of Service',
-  'The terms that govern your use of UniByte and its connected services.'
-)
-
 export default TermsOfServicePage
+
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations('legal.terms')
+
+  return createMetadata(t('title'), t('description'))
+}

@@ -5,10 +5,12 @@ import { getTranslations } from 'next-intl/server'
 import { AuthorizeClientPage } from './page.client'
 import { ApplicationService } from '@/service/application'
 import { requireSession } from '@/lib/auth'
+import { createPrivateMetadata } from '@/lib/metadata'
 
 import { Alert, Container, Section } from '@trash-kit/ui'
 
 import type { DynamicPageProps } from '@/types/app/page'
+import type { Metadata } from 'next'
 
 const Page: React.FC<DynamicPageProps> = async ({
   searchParams: _searchParams
@@ -53,3 +55,9 @@ const Page: React.FC<DynamicPageProps> = async ({
 }
 
 export default Page
+
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations()
+
+  return createPrivateMetadata(t('auth.authorize.title'), t('seo.authorize'))
+}

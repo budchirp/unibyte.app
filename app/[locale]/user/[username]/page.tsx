@@ -1,12 +1,15 @@
 import type React from 'react'
 
 import { ProfileClientPage } from '@/app/[locale]/user/[username]/page.client'
+import { getTranslations } from 'next-intl/server'
 import { UserService } from '@/service/user'
 import { requireSession } from '@/lib/auth'
+import { createMetadata } from '@/lib/metadata'
 import { notFound } from 'next/navigation'
 
 import type { DynamicPageProps } from '@/types/app/page'
 import type { User } from '@/types/api/user'
+import type { Metadata } from 'next'
 
 const Page: React.FC<DynamicPageProps> = async ({
   params
@@ -29,3 +32,10 @@ const Page: React.FC<DynamicPageProps> = async ({
 }
 
 export default Page
+
+export const generateMetadata = async ({ params }: DynamicPageProps): Promise<Metadata> => {
+  const { username } = await params
+  const t = await getTranslations('seo')
+
+  return createMetadata(username, t('profile', { username }))
+}

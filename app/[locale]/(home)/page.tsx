@@ -4,8 +4,11 @@ import { getTranslations } from 'next-intl/server'
 import { Link } from '@/lib/i18n/navigation'
 import { LINKS } from '@/lib/link'
 import { requireAnonymous } from '@/lib/auth'
+import { createMetadata } from '@/lib/metadata'
 
 import { ArrowRight, CheckCircle2, Database, KeyRound, ShieldCheck, UserRound } from 'lucide-react'
+
+import type { Metadata } from 'next'
 
 import {
   Box,
@@ -294,3 +297,9 @@ const Page: React.FC = async () => {
 }
 
 export default Page
+
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations('home')
+
+  return createMetadata(t('eyebrow'), t('description'))
+}

@@ -23,6 +23,25 @@
     "delete": "Delete",
     "upload": "Upload"
   },
+  "seo": {
+    "sign_in": "Sign in to your UniByte account to manage your profile, connected apps, and sessions.",
+    "sign_up": "Create your UniByte account to set up your profile, connect apps, and manage your sessions and permissions in one place.",
+    "authorize": "Review the permissions an application is requesting before granting it access to your UniByte account.",
+    "dashboard": "Your UniByte dashboard with quick access to your profile, apps, and account settings.",
+    "settings": {
+      "account": "View and manage the name, username, and email address associated with your UniByte account.",
+      "sessions": "Review the devices signed in to your UniByte account and revoke sessions you don't recognize.",
+      "connections": "Review the applications connected to your UniByte account and revoke access you no longer want to grant."
+    },
+    "developers": {
+      "applications": "Create, review, and manage the applications you have registered with UniByte.",
+      "new_application": "Register a new application with UniByte and configure its name, description, and icon.",
+      "application": "View the details of an application registered with UniByte.",
+      "edit_application": "Update the name, description, and icon of an application registered with UniByte."
+    },
+    "profile": "View {username}'s public UniByte profile.",
+    "profile_edit": "Update your public UniByte profile details and profile picture."
+  },
   "permissions": {
     "title": "Permissions",
     "user:read": "Read user info (username, email)",

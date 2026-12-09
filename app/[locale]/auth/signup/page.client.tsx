@@ -14,16 +14,7 @@ import { CredentialsFields } from '@/components/app/auth/credentials-fields'
 import { withRedirect } from '@/lib/redirect'
 import { LINKS } from '@/lib/link'
 
-import {
-  Button,
-  Checkbox,
-  Column,
-  Container,
-  Field,
-  Heading,
-  Section,
-  Text
-} from '@trash-kit/ui'
+import { Button, Checkbox, Column, Container, Field, Heading, Section, Text } from '@trash-kit/ui'
 
 type SignUpClientPageProps = {
   redirectTo: string | null

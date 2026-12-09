@@ -12,9 +12,10 @@ const PrivacyPolicyPage: React.FC = async (): Promise<React.ReactNode> => {
   return <LegalPage t={t} scope='legal.privacy' />
 }
 
-export const metadata: Metadata = createMetadata(
-  'Privacy Policy',
-  'How UniByte collects, uses, and protects your personal information.'
-)
-
 export default PrivacyPolicyPage
+
+export const generateMetadata = async (): Promise<Metadata> => {
+  const t = await getTranslations('legal.privacy')
+
+  return createMetadata(t('title'), t('description'))
+}
