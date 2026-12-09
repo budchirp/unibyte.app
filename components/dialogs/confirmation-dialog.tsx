@@ -32,7 +32,7 @@ export const ConfirmationDialog = ({
     try {
       if ((await onConfirm()) !== false) onClose()
     } catch {
-      toast(t('error'), { color: 'danger' })
+      toast(t('error'))
     } finally {
       busy.current = false
       setPending(false)
@@ -41,6 +41,7 @@ export const ConfirmationDialog = ({
 
   return (
     <Dialog
+      color='primary'
       open={open}
       onClose={() => {
         if (!busy.current) onClose()

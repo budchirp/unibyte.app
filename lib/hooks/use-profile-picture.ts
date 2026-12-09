@@ -46,7 +46,7 @@ export const useProfilePicture = ({ token, src, onPictureChange }: UseProfilePic
     const error = validate(file)
 
     if (error) {
-      toast(t(`errors.${error}`), { color: 'danger' })
+      toast(t(`errors.${error}`))
       if (ref.current) ref.current.value = ''
       return
     }

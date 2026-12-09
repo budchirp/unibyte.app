@@ -13,7 +13,7 @@ import { CONSTANTS } from '@/lib/constants'
 import { locale } from 'next/root-params'
 import { notFound } from 'next/navigation'
 
-import { cn, Container, ToastProvider } from '@trash-kit/ui'
+import { cn, ToastProvider } from '@trash-kit/ui'
 
 import type { Metadata } from 'next'
 import type { LayoutProps } from '@/types/app/layout'

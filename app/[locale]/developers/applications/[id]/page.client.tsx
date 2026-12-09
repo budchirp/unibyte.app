@@ -1,9 +1,10 @@
 'use client'
 
+import type React from 'react'
 import { useState } from 'react'
+
 import { useLocale, useTranslations } from 'next-intl'
 
-import { Button, Column, Heading, Row, Section, Text, toast } from '@trash-kit/ui'
 import { ConfirmationDialog } from '@/components/dialogs/confirmation-dialog'
 import { DetailsTable } from '@/components/ui/details-table'
 import { format } from '@/lib/date'
@@ -12,20 +13,35 @@ import { Link, useRouter } from '@/lib/i18n/navigation'
 import { LINKS } from '@/lib/link'
 import { ApplicationService } from '@/service/application'
 
+import { Alert, Button, Column, Heading, Row, Section, Text, toast } from '@trash-kit/ui'
+
 import type { Application } from '@/types/api/application'
 
-type ApplicationViewProps = {
-  application: Application
+type ApplicationDetailClientPageProps = {
   token: string
+  application: Application | null
+  error: string | null
 }
 
-export const ApplicationView = ({ application, token }: ApplicationViewProps) => {
+export const ApplicationDetailClientPage: React.FC<ApplicationDetailClientPageProps> = ({
+  token,
+  application,
+  error
+}: ApplicationDetailClientPageProps): React.ReactNode => {
   const t = useTranslations('developers.applications')
   const common = useTranslations('common')
   const locale = useLocale()
   const router = useRouter()
 
   const [confirmDelete, setConfirmDelete] = useState(false)
+
+  if (!application) {
+    return (
+      <Section title={t('detail_title')}>
+        <Alert color='danger' description={error ?? common('error')} />
+      </Section>
+    )
+  }
 
   const remove = async () => {
     const response = await ApplicationService.delete(application.id, token)
@@ -61,7 +77,7 @@ export const ApplicationView = ({ application, token }: ApplicationViewProps) =>
       }
     >
       <Column className='gap-4'>
-        <Text className='whitespace-pre-wrap break-words text-content-tertiary'>
+        <Text className='whitespace-pre-wrap wrap-break-word text-content-tertiary'>
           {application.description}
         </Text>
 

@@ -13,6 +13,7 @@ export default async function Page() {
     <Section title={t('title')}>
       <DetailsTable
         rows={[
+          { label: t('name'), value: user.profile?.name },
           { label: t('username'), value: user.username },
           { label: t('email'), value: user.email }
         ]}

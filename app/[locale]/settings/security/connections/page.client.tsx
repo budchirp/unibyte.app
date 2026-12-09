@@ -1,42 +1,31 @@
 'use client'
 
+import type React from 'react'
 import { useEffect, useState } from 'react'
-import { useLocale, useTranslations } from 'next-intl'
 
-import {
-  Alert,
-  Box,
-  BoxContent,
-  Button,
-  Column,
-  Divider,
-  Section,
-  Text,
-  toast
-} from '@trash-kit/ui'
-import { ApplicationSummary } from '@/components/app/developers/applications/application'
+import { useTranslations } from 'next-intl'
+
+import { ConnectionCard } from '@/components/app/settings/security/connection/connection-card'
 import { ConfirmationDialog } from '@/components/dialogs/confirmation-dialog'
-import { DetailsTable } from '@/components/ui/details-table'
-import { format } from '@/lib/date'
 import { handle } from '@/lib/handle'
 import { ConnectionService } from '@/service/connection'
-import { PermissionsSection } from '../permissions-section'
+
+import { Alert, Box, BoxContent, Column, Section, Text, toast } from '@trash-kit/ui'
 
 import type { Connection } from '@/types/api/connection'
 
-type ConnectionsSectionProps = {
+type ConnectionsClientPageProps = {
   token: string
   initialConnections: Connection[]
   initialError?: string | null
 }
 
-export const ConnectionsSection = ({
+export const ConnectionsClientPage: React.FC<ConnectionsClientPageProps> = ({
   token,
   initialConnections,
-  initialError
-}: ConnectionsSectionProps) => {
+  initialError = null
+}: ConnectionsClientPageProps): React.ReactNode => {
   const t = useTranslations('settings')
-  const locale = useLocale()
 
   const [connections, setConnections] = useState(initialConnections)
   const [error, setError] = useState(initialError ?? null)
@@ -76,34 +65,11 @@ export const ConnectionsSection = ({
         {error && <Alert color='danger' description={error} />}
 
         {connections.map((connection) => (
-          <Box key={connection.token.id} color='secondary'>
-            <BoxContent>
-              <ApplicationSummary application={connection.application}>
-                <Button onClick={() => setSelected(connection)}>{t('security.revoke')}</Button>
-              </ApplicationSummary>
-            </BoxContent>
-
-            <Divider />
-
-            <BoxContent>
-              <DetailsTable
-                variant='plain'
-                rows={[
-                  { label: t('security.created_at'), value: format(connection.createdAt, locale) },
-                  {
-                    label: t('security.expires_at'),
-                    value: format(connection.token.expiresAt, locale)
-                  }
-                ]}
-              />
-            </BoxContent>
-
-            <Divider />
-
-            <BoxContent>
-              <PermissionsSection permissions={connection.token.permissions} />
-            </BoxContent>
-          </Box>
+          <ConnectionCard
+            key={connection.token.id}
+            connection={connection}
+            onRevoke={() => setSelected(connection)}
+          />
         ))}
 
         {connections.length === 0 && !error && (

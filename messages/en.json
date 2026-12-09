@@ -222,7 +222,8 @@
     "account": {
       "title": "Account",
       "username": "Username",
-      "email": "Email"
+      "email": "Email",
+      "name": "Name"
     },
     "security": {
       "title": "Security",

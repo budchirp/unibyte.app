@@ -1,12 +1,10 @@
 import type React from 'react'
 
+import { ProfileEditClientPage } from './page.client'
 import { requireSession } from '@/lib/auth'
 import { forbidden } from 'next/navigation'
 
 import type { DynamicPageProps } from '@/types/app/page'
-import { Avatar } from '@/components/app/user/avatar'
-import { ProfileForm } from '@/components/app/user/profile/profile-form'
-import { ProfileView } from '@/components/app/user/profile/profile-view'
 
 const Page: React.FC<DynamicPageProps> = async ({
   params
@@ -16,11 +14,7 @@ const Page: React.FC<DynamicPageProps> = async ({
 
   if (user.username !== username) forbidden()
 
-  return (
-    <ProfileView avatar={<Avatar token={token} className='size-32 md:size-48' />}>
-      <ProfileForm token={token} />
-    </ProfileView>
-  )
+  return <ProfileEditClientPage token={token} />
 }
 
 export default Page

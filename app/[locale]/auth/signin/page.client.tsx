@@ -13,7 +13,7 @@ import { CredentialsFields } from '@/components/app/auth/credentials-fields'
 import { withRedirect } from '@/lib/redirect'
 import { LINKS } from '@/lib/link'
 
-import { Button, Column, Container, Field, Heading, Row, Section } from '@trash-kit/ui'
+import { Button, Column, Container, Field, Heading, Section } from '@trash-kit/ui'
 
 import { AccountSwitcher } from '@/components/app/settings/account/account-switcher'
 

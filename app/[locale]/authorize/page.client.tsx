@@ -11,7 +11,7 @@ import { LINKS } from '@/lib/link'
 import { ConnectionService } from '@/service/connection'
 import { useTranslations } from 'next-intl'
 
-import { Button, Column, Container, Row, Section, toast } from '@trash-kit/ui'
+import { Button, Column, Container, Section, toast } from '@trash-kit/ui'
 
 import type { Application } from '@/types/api/application'
 import type { User } from '@/types/api/user'
@@ -50,7 +50,7 @@ export const AuthorizeClientPage: React.FC<AuthorizeClientPageProps> = ({
     )
 
     if (error) {
-      toast(t_common('error'), { description: message, color: 'danger' })
+      toast(t_common('error'), { description: message })
 
       setLoading(false)
     } else {
@@ -73,21 +73,19 @@ export const AuthorizeClientPage: React.FC<AuthorizeClientPageProps> = ({
             <Column className='gap-4'>
               <AccountCard user={user} />
 
-              <Column className='gap-2'>
-                <Button
-                  className='w-full'
-                  color='secondary'
-                  onClick={() =>
-                    window.location.replace(withRedirect(LINKS.auth.signIn, currentPath()))
-                  }
-                >
-                  {account('use_another_account')}
-                </Button>
+              <Button
+                className='w-full'
+                color='secondary'
+                onClick={() =>
+                  window.location.replace(withRedirect(LINKS.auth.signIn, currentPath()))
+                }
+              >
+                {account('use_another_account')}
+              </Button>
 
-                <Button className='w-full' disabled={loading} loading={loading} onClick={authorize}>
-                  {loading ? t_common('loading') : t('authorize')}
-                </Button>
-              </Column>
+              <Button className='w-full' disabled={loading} loading={loading} onClick={authorize}>
+                {loading ? t_common('loading') : t('authorize')}
+              </Button>
             </Column>
           </Section>
         </Column>

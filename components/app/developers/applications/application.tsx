@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react'
 import { Boxes } from 'lucide-react'
-import { Box, BoxContent, Column, Grid, Heading, Row, Text, cn } from '@trash-kit/ui'
-import { Link } from '@/lib/i18n/navigation'
-import { LINKS } from '@/lib/link'
+import { Column, Heading, Row, Text, cn } from '@trash-kit/ui'
 import type { Application } from '@/types/api/application'
 
 type ApplicationPreview = Pick<Application, 'icon' | 'name' | 'description'>
@@ -46,38 +44,3 @@ export const ApplicationSummary = ({
     {children && <div className='w-full shrink-0 sm:w-auto'>{children}</div>}
   </Row>
 )
-
-export const ApplicationList = ({
-  applications,
-  empty
-}: {
-  applications: Application[]
-  empty: string
-}) => {
-  if (applications.length === 0) {
-    return (
-      <Box color='secondary'>
-        <BoxContent className='py-12'>
-          <Column className='items-center gap-4 text-center'>
-            <Boxes className='size-10 text-content-tertiary' />
-            <Text className='text-content-tertiary'>{empty}</Text>
-          </Column>
-        </BoxContent>
-      </Box>
-    )
-  }
-
-  return (
-    <Grid className='grid-cols-1 gap-4 xl:grid-cols-2'>
-      {applications.map((application) => (
-        <Link href={LINKS.developers.application(application.id)} key={application.id}>
-          <Box color='secondary' clickable className='h-full'>
-            <BoxContent>
-              <ApplicationSummary application={application} />
-            </BoxContent>
-          </Box>
-        </Link>
-      ))}
-    </Grid>
-  )
-}

@@ -1,8 +1,7 @@
-import { getTranslations } from 'next-intl/server'
-import { Alert, Section } from '@trash-kit/ui'
-import { ApplicationForm } from '@/components/app/developers/applications/application-form'
+import { EditApplicationClientPage } from './page.client'
 import { getDeveloperApplication } from '@/lib/developer-application'
 import { LINKS } from '@/lib/link'
+
 import type { DynamicPageProps } from '@/types/app/page'
 
 export default async function Page({ params }: DynamicPageProps) {
@@ -11,14 +10,12 @@ export default async function Page({ params }: DynamicPageProps) {
     id,
     LINKS.developers.editApplication(id)
   )
-  const t = await getTranslations('developers.applications')
+
   return (
-    <Section title={t('edit_title')}>
-      {application.error ? (
-        <Alert color='danger' description={application.message} />
-      ) : (
-        <ApplicationForm key={application.data.id} token={token} application={application.data} />
-      )}
-    </Section>
+    <EditApplicationClientPage
+      token={token}
+      application={application.error ? null : application.data}
+      error={application.error ? application.message : null}
+    />
   )
 }

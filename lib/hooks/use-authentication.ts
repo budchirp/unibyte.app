@@ -19,7 +19,7 @@ export const useAuthentication = (redirectTo: string | null) => {
 
   const reportError = (message: string) => {
     turnstileRef.current?.reset()
-    toast(t('error'), { description: message, color: 'danger' })
+    toast(t('error'), { description: message })
   }
 
   const verifyCaptcha = async (value: string, action: 'signin' | 'signup') => {

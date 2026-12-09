@@ -16,7 +16,7 @@ import {
   Label,
   Row,
   Text,
-  cn
+  Textarea
 } from '@trash-kit/ui'
 import { ConfirmationDialog } from '@/components/dialogs/confirmation-dialog'
 import { IMAGE_TYPES, validate } from '@/lib/file'
@@ -156,7 +156,6 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
 
     activeApplication.current = response.data.id
 
-    // An upload retry must reuse the application that was already saved.
     setSavedApplication(response.data)
 
     if (iconFile) {
@@ -225,13 +224,6 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
               <DragAndDropFileField
                 color='secondary'
                 accept={IMAGE_TYPES.join(',')}
-                description={null}
-                className='block w-full'
-                contentClassName={cn(
-                  '[&>div]:p-3',
-                  '[&>div>div]:flex-row [&>div>div]:items-center [&>div>div]:gap-2',
-                  '[&_svg]:size-6'
-                )}
                 disabled={isPending}
                 onFiles={(files) => selectIcon(files[0] ?? null)}
               >
@@ -256,17 +248,11 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
         <Field name='description' error={errors.description?.message}>
           <Label>{t('new.description_field')}:</Label>
 
-          <textarea
+          <Textarea
+            color='secondary'
             rows={3}
             maxLength={500}
             placeholder={common('enter_field', { field: t('new.description_field') })}
-            className={cn(
-              'w-full min-h-24 resize-y rounded-3xl border border-outline',
-              'bg-surface-secondary px-4 py-2.5 text-content-primary',
-              'transition duration-300 placeholder:text-content-tertiary',
-              'hover:border-outline-hover focus:border-outline-hover focus:outline-none',
-              'disabled:cursor-not-allowed disabled:opacity-50'
-            )}
             disabled={isPending}
             {...register('description')}
           />
