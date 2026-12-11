@@ -33,14 +33,14 @@ export const ApplicationSummary = ({
   application: ApplicationPreview
   children?: ReactNode
 }) => (
-  <Row className='w-full min-w-0 flex-wrap items-center gap-3'>
+  <Row className='w-full items-center gap-3'>
     <ApplicationImage application={application} />
-    <Column className='min-w-0 flex-1 gap-0'>
-      <Heading size='h3' className='break-words'>
-        {application.name}
-      </Heading>
-      <Text className='break-words text-content-tertiary'>{application.description}</Text>
+
+    <Column>
+      <Heading size='h3'>{application.name}</Heading>
+      <Text className='text-content-tertiary'>{application.description}</Text>
     </Column>
+
     {children && <div className='w-full shrink-0 sm:w-auto'>{children}</div>}
   </Row>
 )

@@ -9,10 +9,34 @@ import { ProfileAvatar } from '@/components/app/user/profile-avatar'
 
 import type { User } from '@/types/api/user'
 
+type AccountCardContentProps = {
+  user: User
+}
+
 type AccountCardProps = {
   user: User
   active?: boolean
   onClick?: (() => void) | null
+}
+
+export const AccountCardContent: React.FC<AccountCardContentProps> = ({
+  user
+}: AccountCardContentProps): React.ReactNode => {
+  const name = user.profile?.name?.trim() || user.username
+
+  return (
+    <Row className='gap-3'>
+      <ProfileAvatar name={name} src={user.profile?.picture?.url} />
+
+      <Column>
+        <Heading className='truncate' size='h3'>
+          {name}
+        </Heading>
+
+        <Text className='truncate text-content-tertiary'>{user.email}</Text>
+      </Column>
+    </Row>
+  )
 }
 
 export const AccountCard: React.FC<AccountCardProps> = ({
@@ -22,22 +46,10 @@ export const AccountCard: React.FC<AccountCardProps> = ({
 }: AccountCardProps): React.ReactNode => {
   const t = useTranslations()
 
-  const name = user.profile?.name?.trim() || user.username
-
   return (
     <Box color='secondary'>
       <BoxContent className='flex-row justify-between gap-4'>
-        <Row className='gap-3'>
-          <ProfileAvatar name={name} src={user.profile?.picture?.url} />
-
-          <Column>
-            <Heading className='truncate' size='h3'>
-              {name}
-            </Heading>
-
-            <Text className='truncate text-content-tertiary'>{user.email}</Text>
-          </Column>
-        </Row>
+        <AccountCardContent user={user} />
 
         {onClick != null && (
           <Row className='items-center'>

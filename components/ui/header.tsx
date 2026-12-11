@@ -15,11 +15,12 @@ import { usePathname } from '@/lib/i18n/navigation'
 import { Logo } from '@/components/logo'
 import { ProfileAvatar } from '@/components/app/user/profile-avatar'
 import { LogoutDialog } from '@/components/dialogs/logout-dialog'
-import { AccountDetails, AuthButtons } from '@/components/ui/account'
+import { AuthButtons } from '@/components/ui/account'
 
 import { Box, BoxContent, Button, cn, Column, Container, Divider, Row } from '@trash-kit/ui'
 
 import type { User } from '@/types/api/user'
+import { AccountCardContent } from '../app/settings/account/account-card'
 
 type UserMenuProps = {
   user: User
@@ -54,7 +55,7 @@ const UserMenu: React.FC<UserMenuProps> = ({ user, onLogout }) => {
         )}
       >
         <BoxContent className='py-3'>
-          <AccountDetails user={user} />
+          <AccountCardContent user={user} />
         </BoxContent>
 
         <Divider />
@@ -110,7 +111,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ user, links, open, onLogout
           {user ? (
             <>
               <Container>
-                <AccountDetails user={user} />
+                <AccountCardContent user={user} />
               </Container>
 
               <Divider />
