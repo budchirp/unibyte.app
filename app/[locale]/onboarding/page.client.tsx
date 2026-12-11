@@ -26,7 +26,7 @@ export const OnboardingClientPage = ({
   redirectTo
 }: OnboardingClientPageProps): React.ReactNode => {
   const router = useRouter()
-  const [confirmLogout, setConfirmLogout] = useState(false)
+  const [open, setOpen] = useState(false)
 
   const t = useTranslations('profile')
   const tCommon = useTranslations('common')
@@ -55,7 +55,7 @@ export const OnboardingClientPage = ({
     } else if (typeof window !== 'undefined' && window.history.length > 1) {
       router.back()
     } else {
-      setConfirmLogout(true)
+      setOpen(true)
     }
   }
 
@@ -97,7 +97,7 @@ export const OnboardingClientPage = ({
         </Container>
       </section>
 
-      <LogoutDialog open={confirmLogout} onClose={() => setConfirmLogout(false)} />
+      <LogoutDialog open={open} onClose={() => setOpen(false)} />
     </div>
   )
 }

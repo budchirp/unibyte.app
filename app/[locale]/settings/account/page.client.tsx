@@ -23,7 +23,7 @@ export const AccountClientPage: React.FC<AccountClientPageProps> = ({
 }: AccountClientPageProps): React.ReactNode => {
   const t = useTranslations('settings.account')
 
-  const [deleteOpen, setDeleteOpen] = useState(false)
+  const [open, setOpen] = useState(false)
 
   return (
     <Section title={t('title')}>
@@ -42,7 +42,7 @@ export const AccountClientPage: React.FC<AccountClientPageProps> = ({
               <Row className='gap-2 justify-between'>
                 <Heading size='h4'>{t('delete_account')}</Heading>
 
-                <Button color='danger' onClick={() => setDeleteOpen(true)}>
+                <Button color='danger' onClick={() => setOpen(true)}>
                   {t('delete_account')}
                 </Button>
               </Row>
@@ -51,7 +51,7 @@ export const AccountClientPage: React.FC<AccountClientPageProps> = ({
         </Section>
       </Column>
 
-      <DeleteAccountDialog open={deleteOpen} token={token} onClose={() => setDeleteOpen(false)} />
+      <DeleteAccountDialog open={open} token={token} onClose={() => setOpen(false)} />
     </Section>
   )
 }

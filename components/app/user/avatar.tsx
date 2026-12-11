@@ -2,9 +2,8 @@
 
 import type React from 'react'
 import { useState } from 'react'
-import { useTranslations } from 'next-intl'
 import { ProfileAvatar } from './profile-avatar'
-import { ConfirmationDialog } from '@/components/dialogs/confirmation-dialog'
+import { RemovePictureDialog } from '@/components/dialogs/remove-picture-dialog'
 
 import { useUser } from '@/context/user'
 import { useProfilePicture } from '@/lib/hooks/use-profile-picture'
@@ -32,8 +31,7 @@ export const Avatar: React.FC<AvatarProps> = ({
   const { user: _user } = useUser()
 
   user = user === undefined ? _user : user
-  const t = useTranslations('profile')
-  const [confirmRemove, setConfirmRemove] = useState(false)
+  const [open, setOpen] = useState(false)
 
   const { ref, picture, isLoading, isDeleting, progress, upload, remove, canRetry, retry } =
     useProfilePicture({
@@ -102,7 +100,7 @@ export const Avatar: React.FC<AvatarProps> = ({
             shape='circle'
             className='size-9 p-0'
             disabled={isDeleting || (!picture && !isLoading)}
-            onClick={() => setConfirmRemove(true)}
+            onClick={() => setOpen(true)}
           >
             <Trash className='size-4' />
           </Button>
@@ -114,13 +112,7 @@ export const Avatar: React.FC<AvatarProps> = ({
           <RotateCcw className='size-4' />
         </Button>
       )}
-      <ConfirmationDialog
-        open={confirmRemove}
-        onClose={() => setConfirmRemove(false)}
-        onConfirm={remove}
-        title={t('remove_picture')}
-        description={t('remove_picture_description')}
-      />
+      <RemovePictureDialog open={open} onClose={() => setOpen(false)} onConfirm={remove} />
     </Center>
   )
 }

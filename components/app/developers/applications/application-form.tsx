@@ -18,7 +18,7 @@ import {
   Text,
   Textarea
 } from '@trash-kit/ui'
-import { ConfirmationDialog } from '@/components/dialogs/confirmation-dialog'
+import { RemoveIconDialog } from '@/components/dialogs/remove-icon-dialog'
 import { IMAGE_TYPES, validate } from '@/lib/file'
 import { handle } from '@/lib/handle'
 import { useObjectUrl } from '@/lib/hooks/use-object-url'
@@ -47,7 +47,7 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
   const [iconFile, setIconFile] = useState<File | null>(null)
   const [iconError, setIconError] = useState<string | null>(null)
   const [isRemovingIcon, setIsRemovingIcon] = useState(false)
-  const [confirmRemoveIcon, setConfirmRemoveIcon] = useState(false)
+  const [open, setOpen] = useState(false)
 
   const { url: preview, setFile: setPreview } = useObjectUrl()
   const {
@@ -192,7 +192,7 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
                   color='secondary'
                   disabled={isPending}
                   loading={isRemovingIcon}
-                  onClick={() => setConfirmRemoveIcon(true)}
+                  onClick={() => setOpen(true)}
                 >
                   <Trash2 className='size-4' />
                 </Button>
@@ -265,14 +265,7 @@ export const ApplicationForm = ({ token, application }: ApplicationFormProps) =>
         </Row>
       </Column>
 
-      <ConfirmationDialog
-        open={confirmRemoveIcon}
-        onClose={() => setConfirmRemoveIcon(false)}
-        onConfirm={removeIcon}
-        title={t('delete_icon')}
-        description={t('delete_icon_description')}
-        confirmLabel={common('delete')}
-      />
+      <RemoveIconDialog open={open} onClose={() => setOpen(false)} onConfirm={removeIcon} />
     </form>
   )
 }

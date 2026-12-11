@@ -5,7 +5,7 @@ import { useState } from 'react'
 
 import { useLocale, useTranslations } from 'next-intl'
 
-import { ConfirmationDialog } from '@/components/dialogs/confirmation-dialog'
+import { DeleteApplicationDialog } from '@/components/dialogs/delete-application-dialog'
 import { DetailsTable } from '@/components/ui/details-table'
 import { format } from '@/lib/date'
 import { handle } from '@/lib/handle'
@@ -33,7 +33,7 @@ export const ApplicationDetailClientPage: React.FC<ApplicationDetailClientPagePr
   const locale = useLocale()
   const router = useRouter()
 
-  const [confirmDelete, setConfirmDelete] = useState(false)
+  const [open, setOpen] = useState(false)
 
   if (!application) {
     return (
@@ -65,7 +65,7 @@ export const ApplicationDetailClientPage: React.FC<ApplicationDetailClientPagePr
           </Heading>
 
           <Row className='w-fit shrink-0 flex-wrap gap-2'>
-            <Button type='button' color='danger' onClick={() => setConfirmDelete(true)}>
+            <Button type='button' color='danger' onClick={() => setOpen(true)}>
               {common('delete')}
             </Button>
 
@@ -95,13 +95,11 @@ export const ApplicationDetailClientPage: React.FC<ApplicationDetailClientPagePr
         />
       </Column>
 
-      <ConfirmationDialog
-        open={confirmDelete}
-        onClose={() => setConfirmDelete(false)}
+      <DeleteApplicationDialog
+        open={open}
+        name={application.name}
+        onClose={() => setOpen(false)}
         onConfirm={remove}
-        title={t('delete_title')}
-        description={t('delete_description', { name: application.name })}
-        confirmLabel={common('delete')}
       />
     </Section>
   )

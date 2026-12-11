@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { SessionCard } from '@/components/app/settings/security/session/session-card'
-import { ConfirmationDialog } from '@/components/dialogs/confirmation-dialog'
+import { RevokeSessionDialog } from '@/components/dialogs/revoke-session-dialog'
 import { handle } from '@/lib/handle'
 import { SessionService } from '@/service/session'
 
@@ -76,13 +76,10 @@ export const SessionsClientPage: React.FC<SessionsClientPageProps> = ({
         {sessions.length === 0 && !error && <Text>{t('session.no_sessions')}</Text>}
       </Column>
 
-      <ConfirmationDialog
+      <RevokeSessionDialog
         open={selected !== null}
         onClose={() => setSelected(null)}
         onConfirm={revoke}
-        title={t('security.revoke_session')}
-        description={t('security.revoke_session_description')}
-        confirmLabel={t('security.revoke')}
       />
     </Section>
   )

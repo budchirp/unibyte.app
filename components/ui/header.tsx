@@ -158,7 +158,7 @@ export const Header: React.FC = () => {
   const pathname = usePathname()
 
   const [open, setOpen] = useState(false)
-  const [confirmLogout, setConfirmLogout] = useState(false)
+  const [logoutOpen, setLogoutOpen] = useState(false)
 
   useEffect(() => {
     setOpen(false)
@@ -166,7 +166,7 @@ export const Header: React.FC = () => {
 
   const handleLogout = (): void => {
     setOpen(false)
-    setConfirmLogout(true)
+    setLogoutOpen(true)
   }
 
   return (
@@ -211,7 +211,7 @@ export const Header: React.FC = () => {
 
       <div className='h-16' />
 
-      <LogoutDialog open={confirmLogout} onClose={() => setConfirmLogout(false)} />
+      <LogoutDialog open={logoutOpen} onClose={() => setLogoutOpen(false)} />
     </>
   )
 }

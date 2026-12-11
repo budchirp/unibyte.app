@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { ConnectionCard } from '@/components/app/settings/security/connection/connection-card'
-import { ConfirmationDialog } from '@/components/dialogs/confirmation-dialog'
+import { RevokeConnectionDialog } from '@/components/dialogs/revoke-connection-dialog'
 import { handle } from '@/lib/handle'
 import { ConnectionService } from '@/service/connection'
 
@@ -81,13 +81,10 @@ export const ConnectionsClientPage: React.FC<ConnectionsClientPageProps> = ({
         )}
       </Column>
 
-      <ConfirmationDialog
+      <RevokeConnectionDialog
         open={selected !== null}
         onClose={() => setSelected(null)}
         onConfirm={revoke}
-        title={t('security.revoke_connection')}
-        description={t('security.revoke_connection_description')}
-        confirmLabel={t('security.revoke')}
       />
     </Section>
   )
