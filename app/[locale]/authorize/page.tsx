@@ -6,6 +6,7 @@ import { AuthorizeClientPage } from './page.client'
 import { ApplicationService } from '@/service/application'
 import { requireSession } from '@/lib/auth'
 import { createPrivateMetadata } from '@/lib/metadata'
+import { parsePermissionRequests } from '@/lib/permission'
 
 import { Alert, Container, Section } from '@trash-kit/ui'
 
@@ -34,7 +35,9 @@ const Page: React.FC<DynamicPageProps> = async ({
     </Container>
   )
 
-  if (!id || !callback || !permissions) return error(t('invalid_request'))
+  const parsed = parsePermissionRequests(permissions?.split(',') ?? [])
+
+  if (!id || !callback || parsed.length === 0) return error(t('invalid_request'))
 
   const application = await ApplicationService.get(id, token)
   if (application.error) {
@@ -48,7 +51,7 @@ const Page: React.FC<DynamicPageProps> = async ({
         user={user}
         callback={callback}
         application={application.data}
-        permissions={permissions?.split(',') || []}
+        permissions={parsed}
       />
     </Section>
   )

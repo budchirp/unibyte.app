@@ -8,9 +8,7 @@ import { ApplicationSummary } from '@/components/app/developers/applications/app
 import { DetailsTable } from '@/components/ui/details-table'
 import { format } from '@/lib/date'
 
-import { Box, BoxContent, Button, Divider } from '@trash-kit/ui'
-
-import { PermissionsSection } from '../permissions-section'
+import { Box, BoxContent, Button, Divider, Row, Section, Tag } from '@trash-kit/ui'
 
 import type { Connection } from '@/types/api/connection'
 
@@ -24,6 +22,7 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({
   onRevoke
 }: ConnectionCardProps): React.ReactNode => {
   const t = useTranslations('settings')
+  const t_permissions = useTranslations('permissions')
   const locale = useLocale()
 
   return (
@@ -52,7 +51,17 @@ export const ConnectionCard: React.FC<ConnectionCardProps> = ({
       <Divider />
 
       <BoxContent>
-        <PermissionsSection permissions={connection.token.permissions} />
+        <Section subsection description={t_permissions('title')}>
+          <Row className='overflow-x-auto w-full gap-2'>
+            {connection.token.permissions.map((permission, index) => (
+              <Tag color='tertiary' className='shrink-0' key={index}>
+                {t_permissions.has(permission as never)
+                  ? t_permissions(permission as never)
+                  : permission}
+              </Tag>
+            ))}
+          </Row>
+        </Section>
       </BoxContent>
     </Box>
   )

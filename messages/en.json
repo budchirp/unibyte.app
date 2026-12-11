@@ -79,7 +79,12 @@
     "authorize": {
       "title": "Authorize",
       "authorize": "Authorize",
-      "invalid_request": "Invalid authorization request"
+      "invalid_request": "Invalid authorization request",
+      "permissions_description": "Review the access {application} is requesting. You can turn off optional permissions before continuing.",
+      "permissions_note": "You can change these permissions later in your connection settings.",
+      "required": "Required",
+      "optional": "Optional",
+      "no_permissions": "Select at least one permission to continue."
     },
     "account": {
       "title": "Account",
