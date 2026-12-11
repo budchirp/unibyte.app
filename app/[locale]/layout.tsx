@@ -8,6 +8,7 @@ import { Google_Sans } from 'next/font/google'
 import { getMessages, getTranslations } from 'next-intl/server'
 import { Header } from '@/components/ui/header'
 import { Footer } from '@/components/ui/footer'
+import { EmailVerificationBanner } from '@/components/app/auth/verification-banner'
 import { routing } from '@/lib/i18n/routing'
 import { CONSTANTS } from '@/lib/constants'
 import { locale } from 'next/root-params'
@@ -47,6 +48,8 @@ const Layout: React.FC<LayoutProps> = async ({
           <NextIntlClientProvider messages={messages}>
             <UserContextProvider initialUser={session?.user ?? null}>
               <Header />
+
+              <EmailVerificationBanner />
 
               <main className='min-h-screen'>{children}</main>
 

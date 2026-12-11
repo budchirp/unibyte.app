@@ -5,7 +5,8 @@ export const LINKS = {
   onboarding: '/onboarding',
   auth: {
     signIn: '/auth/signin',
-    signUp: '/auth/signup'
+    signUp: '/auth/signup',
+    verify: '/auth/verify'
   },
   help: {
     terms: '/help/legal/terms-of-service',

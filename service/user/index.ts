@@ -12,6 +12,24 @@ export const UserService = {
     return request<User>({ path: '/user', token })
   },
 
+  verifyEmail(token: string): Promise<ApiServiceResponse> {
+    return request({
+      method: 'POST',
+      path: '/user/email/verify',
+      body: { token },
+      empty: true
+    })
+  },
+
+  resendVerificationEmail(token: string): Promise<ApiServiceResponse> {
+    return request({
+      method: 'POST',
+      path: '/user/email/resend',
+      token,
+      empty: true
+    })
+  },
+
   getByUsername(username: string, token: string): Promise<ApiServiceResponse<PublicUser>> {
     return request<PublicUser>({ path: `/user/${encodeURIComponent(username)}`, token })
   },

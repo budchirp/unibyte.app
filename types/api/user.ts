@@ -12,6 +12,7 @@ export type User = {
   id: string
 
   email: string
+  verified: boolean
   username: string
 
   profile?: Profile | null

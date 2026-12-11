@@ -26,6 +26,7 @@
   "seo": {
     "sign_in": "Sign in to your UniByte account to manage your profile, connected apps, and sessions.",
     "sign_up": "Create your UniByte account to set up your profile, connect apps, and manage your sessions and permissions in one place.",
+    "verify_email": "Confirm your UniByte email address.",
     "authorize": "Review the permissions an application is requesting before granting it access to your UniByte account.",
     "dashboard": "Your UniByte dashboard with quick access to your profile, apps, and account settings.",
     "settings": {
@@ -93,6 +94,28 @@
       "switch_account": "Switch",
       "use_another_account": "Use another account",
       "add_account": "Add account"
+    },
+    "verification": {
+      "banner_title": "Verify your email",
+      "banner_description": "Verify {email} to keep your account. Unverified accounts are deleted after 7 days.",
+      "resend": "Resend verification email",
+      "resend_sent": "Verification email sent",
+      "resend_sent_description": "A new verification link has been sent.",
+      "verify_title": "Email verification",
+      "verifying": "Verifying your email...",
+      "success_title": "Email verified",
+      "success_description": "Your email address has been verified.",
+      "invalid_title": "Invalid or expired link",
+      "invalid_description": "This verification link is invalid or has expired.",
+      "missing_title": "Verification link incomplete",
+      "missing_description": "Open the link from your verification email to verify your address.",
+      "rate_limited_title": "Too many attempts",
+      "rate_limited_description": "Please wait a moment before trying again.",
+      "go_to_dashboard": "Go to dashboard",
+      "go_to_sign_in": "Go to sign in",
+      "go_home": "Go home",
+      "email_sent_title": "Check your email",
+      "email_sent_description": "We sent a verification link to {email}."
     }
   },
   "legal": {
