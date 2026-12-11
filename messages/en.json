@@ -247,7 +247,17 @@
       "title": "Account",
       "username": "Username",
       "email": "Email",
-      "name": "Name"
+      "name": "Name",
+      "danger_zone": "Danger zone",
+      "danger_zone_description": "Actions in this area are permanent and cannot be undone.",
+      "delete_account": "Delete account",
+      "delete_account_description": "Permanently delete your account, including your profile, sessions, connections, and applications.",
+      "delete_account_confirm_title": "Delete your account?",
+      "delete_account_confirm_description": "This will permanently delete your account and all associated data. Enter your password to confirm.",
+      "delete_account_confirm": "Delete account",
+      "password": "Password",
+      "password_required": "Enter your password.",
+      "wrong_password": "Incorrect password."
     },
     "security": {
       "title": "Security",

@@ -21,5 +21,15 @@ export const UserService = {
     token: string
   ): Promise<ApiServiceResponse<Profile>> {
     return request<Profile>({ method: 'PATCH', path: '/user/profile', body: values, token })
+  },
+
+  delete(securityToken: string, token: string): Promise<ApiServiceResponse> {
+    return request({
+      method: 'DELETE',
+      path: '/user',
+      body: { token: securityToken },
+      token,
+      empty: true
+    })
   }
 }

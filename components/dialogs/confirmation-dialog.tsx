@@ -2,7 +2,16 @@
 
 import { useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Button, Dialog, DialogActions, DialogContent, Heading, Text, toast } from '@trash-kit/ui'
+import {
+  Button,
+  Column,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  Heading,
+  Text,
+  toast
+} from '@trash-kit/ui'
 
 type ConfirmationDialogProps = {
   open: boolean
@@ -49,9 +58,12 @@ export const ConfirmationDialog = ({
       role='alertdialog'
     >
       <DialogContent>
-        <Heading size='h3'>{title}</Heading>
-        <Text>{description}</Text>
+        <Column>
+          <Heading size='h3'>{title}</Heading>
+          <Text className='text-content-tertiary'>{description}</Text>
+        </Column>
       </DialogContent>
+
       <DialogActions>
         <Button type='button' color='secondary' disabled={pending} onClick={onClose} autoFocus>
           {t('cancel')}
