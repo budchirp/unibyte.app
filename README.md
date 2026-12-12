@@ -11,6 +11,4 @@
 
 ## TODO
 
-- [ ] Email verification
-- [ ] Password reset
 - [ ] 2FA
