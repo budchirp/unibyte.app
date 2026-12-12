@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import { useCookies } from 'next-client-cookies'
 import { useTranslations } from 'next-intl'
 import { toast } from '@trash-kit/ui'
-import { CaptchaService } from '@/service/captcha'
+import { CaptchaService, type CaptchaAction } from '@/service/captcha'
 import { SessionService } from '@/service/session'
 import { UserService } from '@/service/user'
 import { save } from '@/lib/session'
@@ -22,7 +22,7 @@ export const useAuthentication = (redirectTo: string | null) => {
     toast(t('error'), { description: message })
   }
 
-  const verifyCaptcha = async (value: string, action: 'signin' | 'signup') => {
+  const verifyCaptcha = async (value: string, action: CaptchaAction) => {
     const response = await CaptchaService.verify(value, action)
     if (response.error) reportError(response.message)
     return !response.error

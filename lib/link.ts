@@ -6,6 +6,8 @@ export const LINKS = {
   auth: {
     signIn: '/auth/signin',
     signUp: '/auth/signup',
+    forgotPassword: '/auth/forgot-password',
+    resetPassword: '/auth/forgot-password/reset',
     verify: '/auth/verify'
   },
   help: {

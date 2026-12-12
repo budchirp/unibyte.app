@@ -27,6 +27,8 @@
     "sign_in": "Sign in to your UniByte account to manage your profile, connected apps, and sessions.",
     "sign_up": "Create your UniByte account to set up your profile, connect apps, and manage your sessions and permissions in one place.",
     "verify_email": "Confirm your UniByte email address.",
+    "forgot_password": "Request a password reset link for your UniByte account.",
+    "reset_password": "Choose a new password for your UniByte account.",
     "authorize": "Review the permissions an application is requesting before granting it access to your UniByte account.",
     "dashboard": "Your UniByte dashboard with quick access to your profile, apps, and account settings.",
     "settings": {
@@ -64,11 +66,14 @@
     "form": {
       "email": "Email",
       "username": "Username",
-      "password": "Password"
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "currentPassword": "Current password"
     },
     "sign_in": {
       "title": "Sign in",
-      "sign_up_link": "Don't have an account? Sign up"
+      "sign_up_link": "Don't have an account? Sign up",
+      "forgot_password_link": "Forgot password?"
     },
     "sign_up": {
       "title": "Sign up",
@@ -76,6 +81,23 @@
       "terms": "Terms of Service",
       "privacy": "Privacy Policy",
       "accept_terms": "I have read and agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>"
+    },
+    "forgot_password": {
+      "title": "Forgot password",
+      "submit": "Send reset link",
+      "sent": "Check your email for a reset link.",
+      "back_to_sign_in": "Back to sign in"
+    },
+    "reset_password": {
+      "title": "Reset password",
+      "submit": "Reset password",
+      "invalid_link": "This password reset link is invalid or missing.",
+      "forgot_password_link": "Request a new reset link",
+      "success": "Password reset. Sign in with your new password."
+    },
+    "change_password": {
+      "title": "Change password",
+      "submit": "Change password"
     },
     "authorize": {
       "title": "Authorize",

@@ -30,6 +30,38 @@ export const UserService = {
     })
   },
 
+  requestPasswordReset(email: string): Promise<ApiServiceResponse> {
+    return request({
+      method: 'POST',
+      path: '/user/password/reset',
+      body: { email },
+      empty: true
+    })
+  },
+
+  resetPassword(token: string, password: string): Promise<ApiServiceResponse> {
+    return request({
+      method: 'POST',
+      path: '/user/password/reset/confirm',
+      body: { token, password },
+      empty: true
+    })
+  },
+
+  changePassword(
+    token: string,
+    securityToken: string,
+    password: string
+  ): Promise<ApiServiceResponse> {
+    return request({
+      method: 'POST',
+      path: '/user/password',
+      body: { token: securityToken, password },
+      token,
+      empty: true
+    })
+  },
+
   getByUsername(username: string, token: string): Promise<ApiServiceResponse<PublicUser>> {
     return request<PublicUser>({ path: `/user/${encodeURIComponent(username)}`, token })
   },

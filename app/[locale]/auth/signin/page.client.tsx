@@ -13,7 +13,7 @@ import { CredentialsFields } from '@/components/app/auth/credentials-fields'
 import { withRedirect } from '@/lib/redirect'
 import { LINKS } from '@/lib/link'
 
-import { Button, Column, Container, Field, Heading, Section } from '@trash-kit/ui'
+import { Button, Column, Container, Field, Heading, Row, Section } from '@trash-kit/ui'
 
 import { AccountSwitcher } from '@/components/app/settings/account/account-switcher'
 
@@ -72,17 +72,27 @@ export const SignInClientPage: React.FC<SignInClientPageProps> = ({
           }
         >
           <Column className='gap-4'>
-            <CredentialsFields
-              disabled={isSubmitting}
-              fields={[
-                { name: 'email', registration: register('email'), error: errors.email?.message },
-                {
-                  name: 'password',
-                  registration: register('password'),
-                  error: errors.password?.message
-                }
-              ]}
-            />
+            <Column className='gap-2'>
+              <CredentialsFields
+                disabled={isSubmitting}
+                fields={[
+                  { name: 'email', registration: register('email'), error: errors.email?.message },
+                  {
+                    name: 'password',
+                    registration: register('password'),
+                    error: errors.password?.message
+                  }
+                ]}
+              />
+
+              <Row className='justify-end'>
+                <Link href={LINKS.auth.forgotPassword}>
+                  <Heading className='text-content-tertiary' size='h4'>
+                    {t('sign_in.forgot_password_link')}
+                  </Heading>
+                </Link>
+              </Row>
+            </Column>
 
             <Field name='captcha' error={errors.captcha?.message}>
               <input type='hidden' {...register('captcha')} />

@@ -3,7 +3,7 @@ import z from 'zod'
 
 const captchaRequestSchema = z.object({
   token: z.string().min(1).max(2048),
-  action: z.enum(['signup', 'signin'])
+  action: z.enum(['signup', 'signin', 'forgot'])
 })
 
 type TurnstileVerificationResponse = {

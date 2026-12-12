@@ -1,6 +1,6 @@
 import type { ApiServiceResponse } from '@/service/api'
 
-export type CaptchaAction = 'signup' | 'signin'
+export type CaptchaAction = 'signup' | 'signin' | 'forgot'
 
 export const CaptchaService = {
   async verify(token: string, action: CaptchaAction): Promise<ApiServiceResponse<null>> {

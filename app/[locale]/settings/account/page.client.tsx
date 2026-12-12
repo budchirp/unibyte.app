@@ -5,6 +5,7 @@ import { useState } from 'react'
 
 import { useTranslations } from 'next-intl'
 
+import { ChangePasswordForm } from '@/components/app/settings/account/change-password-form'
 import { DeleteAccountDialog } from '@/components/dialogs/delete-account-dialog'
 import { DetailsTable } from '@/components/ui/details-table'
 
@@ -35,6 +36,8 @@ export const AccountClientPage: React.FC<AccountClientPageProps> = ({
             { label: t('email'), value: user.email }
           ]}
         />
+
+        <ChangePasswordForm token={token} />
 
         <Section title={t('danger_zone')}>
           <Box color='secondary'>
